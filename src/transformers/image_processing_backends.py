@@ -14,6 +14,7 @@
 
 from collections.abc import Iterable
 from functools import lru_cache
+from types import SimpleNamespace
 from typing import Any, Optional, Union
 
 import numpy as np
@@ -56,12 +57,19 @@ from .image_utils import (
 from .processing_utils import ImagesKwargs, Unpack
 from .utils import (
     TensorType,
+    is_cvcuda_available,
     is_torch_available,
     is_torchvision_available,
     is_vision_available,
     logging,
 )
-from .utils.import_utils import is_rocm_platform, is_torchdynamo_compiling, is_torchvision_greater_or_equal, requires
+from .utils.import_utils import (
+    CVCUDA_IMPORT_ERROR,
+    is_rocm_platform,
+    is_torchdynamo_compiling,
+    is_torchvision_greater_or_equal,
+    requires,
+)
 
 
 if is_vision_available():
@@ -258,6 +266,16 @@ class TorchvisionBackend(BaseImageProcessor):
             )
             interpolation = tvF.InterpolationMode.BICUBIC
 
+        new_size = self._get_resize_output_size(image, size)
+
+        # Workaround for torch.compile issue with uint8 on AMD GPUs
+        if is_torchdynamo_compiling() and is_rocm_platform():
+            return self._compile_friendly_resize(image, new_size, interpolation, antialias)
+        return tvF.resize(image, new_size, interpolation=interpolation, antialias=antialias)
+
+    @staticmethod
+    def _get_resize_output_size(image: "torch.Tensor", size: SizeDict) -> tuple[int, int]:
+        """Compute the `(height, width)` an image is resized to for a given `size`."""
         if size.shortest_edge and size.longest_edge:
             new_size = get_size_with_aspect_ratio(
                 image.size()[-2:],
@@ -280,11 +298,7 @@ class TorchvisionBackend(BaseImageProcessor):
                 "Size must contain 'height' and 'width' keys, or 'max_height' and 'max_width', or 'shortest_edge' key. Got"
                 f" {size}."
             )
-
-        # Workaround for torch.compile issue with uint8 on AMD GPUs
-        if is_torchdynamo_compiling() and is_rocm_platform():
-            return self._compile_friendly_resize(image, new_size, interpolation, antialias)
-        return tvF.resize(image, new_size, interpolation=interpolation, antialias=antialias)
+        return new_size
 
     @staticmethod
     def _compile_friendly_resize(
@@ -695,6 +709,236 @@ class PilBackend(BaseImageProcessor):
         if processor_dict.get("image_processor_type", "").endswith("Pil"):
             processor_dict["image_processor_type"] = processor_dict["image_processor_type"][:-3]
         return processor_dict
+
+
+@lru_cache(maxsize=1)
+def _import_cvcuda():
+    """Import CV-CUDA on first use: it loads CUDA libraries, which `import transformers` must not do."""
+    try:
+        import cvcuda
+    except ImportError as error:
+        raise ImportError(CVCUDA_IMPORT_ERROR.format("CvcudaBackend")) from error
+    if not hasattr(cvcuda, "tvresize_into"):
+        raise ImportError(CVCUDA_IMPORT_ERROR.format("CvcudaBackend"))
+    return cvcuda
+
+
+def _is_cvcuda_compatible(images: "torch.Tensor") -> bool:
+    """Whether CV-CUDA can process `images`, a `(..., C, H, W)` tensor, without a copy to another layout or dtype."""
+    return (
+        isinstance(images, torch.Tensor)
+        and images.is_cuda
+        and images.ndim >= 3
+        and images.numel() > 0
+        and images.dtype in (torch.uint8, torch.float32)
+        and images.shape[-3] in (1, 3, 4)
+        # CV-CUDA addresses planes with 16 bits
+        and images.shape[:-2].numel() <= 65535
+    )
+
+
+def _run_cvcuda_operator(operator, output: "torch.Tensor", images: "torch.Tensor", *args, **kwargs) -> "torch.Tensor":
+    """
+    Run a CV-CUDA `*_into` operator from a `(N, C, H, W)` batch into `output`, both contiguous CUDA tensors.
+
+    Writing into a tensor allocated by PyTorch keeps the result contiguous, which the tensors CV-CUDA allocates are
+    not always, and the operator is queued on PyTorch's current stream, in order with the PyTorch operations around
+    it.
+    """
+    cvcuda = _import_cvcuda()
+    with torch.cuda.device(images.device):
+        cuda_stream = torch.cuda.current_stream().cuda_stream
+
+        def wrap(tensor):
+            interface = dict(tensor.__cuda_array_interface__)
+            # Name the stream the tensor is used on, else CV-CUDA synchronizes the whole device before touching it
+            interface.update(version=3, stream=cuda_stream or -1)
+            return cvcuda.as_tensor(SimpleNamespace(_tensor=tensor, __cuda_array_interface__=interface), "NCHW")
+
+        operator(wrap(output), wrap(images), *args, stream=cvcuda.as_stream(cuda_stream), **kwargs)
+    return output
+
+
+# Planar image formats by `(dtype, channels)`: `cvcuda.pillowresize_into` sizes its workspace from one
+_CVCUDA_FORMATS = {
+    ("uint8", 1): "U8",
+    ("uint8", 3): "RGB8p",
+    ("uint8", 4): "RGBA8p",
+    ("float32", 1): "F32",
+    ("float32", 3): "RGBf32p",
+    ("float32", 4): "RGBAf32p",
+}
+
+# `cvcuda.Interp` names by torchvision interpolation, for the filters CV-CUDA matches torchvision on, plus Lanczos
+_CVCUDA_INTERPOLATIONS = {
+    "nearest": "NEAREST_FLOOR",
+    "nearest-exact": "NEAREST",
+    "bilinear": "LINEAR",
+    "bicubic": "CUBIC",
+    "lanczos": "LANCZOS",
+}
+
+
+@requires(backends=("torch", "torchvision", "cvcuda"))
+class CvcudaBackend(TorchvisionBackend):
+    """
+    CV-CUDA backend for GPU-only image processing.
+
+    Images are CUDA tensors throughout, exactly as in the torchvision backend running on a GPU, and resizing and
+    normalization run on [CV-CUDA](https://github.com/CVCUDA/CV-CUDA) kernels. Every other operation, and any input
+    CV-CUDA does not handle, runs on the torchvision implementation.
+
+    Model-specific classes are not written by hand for this backend: the CV-CUDA variant of a model's image
+    processor is derived from its torchvision one, which `AutoImageProcessor.from_pretrained(..., backend="cvcuda")`
+    does automatically.
+    """
+
+    @property
+    def backend(self) -> str:
+        """
+        `str`: The backend used by this image processor.
+        """
+        return "cvcuda"
+
+    def _merge_and_standardize_kwargs(self, **kwargs) -> dict:
+        kwargs = super()._merge_and_standardize_kwargs(**kwargs)
+        device = kwargs.get("device")
+        if device is None:
+            kwargs["device"] = "cuda"
+        elif torch.device(device).type != "cuda":
+            raise ValueError(f"The CV-CUDA backend only processes images on a CUDA device, got device={device}.")
+        return kwargs
+
+    def resize(
+        self,
+        image: "torch.Tensor",
+        size: SizeDict,
+        resample: "PILImageResampling | tvF.InterpolationMode | int | None" = None,
+        antialias: bool = True,
+        **kwargs,
+    ) -> "torch.Tensor":
+        """Resize an image using CV-CUDA."""
+        if isinstance(resample, (PILImageResampling, int)):
+            interpolation = pil_torch_interpolation_mapping[resample]
+        else:
+            interpolation = tvF.InterpolationMode.BILINEAR if resample is None else resample
+        interpolation = _CVCUDA_INTERPOLATIONS.get(getattr(interpolation, "value", interpolation))
+        if interpolation is None or not _is_cvcuda_compatible(image):
+            return super().resize(image, size, resample=resample, antialias=antialias, **kwargs)
+
+        new_size = tuple(self._get_resize_output_size(image, size))
+        if tuple(image.shape[-2:]) == new_size:
+            return image
+
+        cvcuda = _import_cvcuda()
+        interpolation = getattr(cvcuda.Interp, interpolation)
+        # CV-CUDA takes a single batch dimension
+        batch = image.reshape(-1, *image.shape[-3:]).contiguous()
+        resized = torch.empty((*batch.shape[:2], *new_size), dtype=batch.dtype, device=batch.device)
+        if interpolation == cvcuda.Interp.LANCZOS:
+            # The torchvision backend approximates Lanczos with bicubic on a GPU, CV-CUDA has the filter Pillow uses
+            image_format = getattr(cvcuda.Format, _CVCUDA_FORMATS[(str(batch.dtype).split(".")[-1], batch.shape[1])])
+            _run_cvcuda_operator(cvcuda.pillowresize_into, resized, batch, image_format, interpolation)
+        else:
+            _run_cvcuda_operator(cvcuda.tvresize_into, resized, batch, interpolation, antialias)
+        return resized.reshape(*image.shape[:-2], *new_size)
+
+    def rescale_and_normalize(
+        self,
+        images: "torch.Tensor",
+        do_rescale: bool,
+        rescale_factor: float,
+        do_normalize: bool,
+        image_mean: float | list[float],
+        image_std: float | list[float],
+    ) -> "torch.Tensor":
+        """Rescale and normalize images using CV-CUDA (fused for efficiency)."""
+        # Rescaling alone is a single multiplication, there is nothing to fuse
+        if not do_normalize or not _is_cvcuda_compatible(images):
+            return super().rescale_and_normalize(
+                images, do_rescale, rescale_factor, do_normalize, image_mean, image_std
+            )
+
+        image_mean = [image_mean] if isinstance(image_mean, (int, float)) else list(image_mean)
+        image_std = [image_std] if isinstance(image_std, (int, float)) else list(image_std)
+        if do_rescale:
+            # (x * rescale_factor - mean) / std == (x - mean / rescale_factor) / (std / rescale_factor)
+            image_mean = [mean / rescale_factor for mean in image_mean]
+            image_std = [std / rescale_factor for std in image_std]
+
+        cvcuda = _import_cvcuda()
+        batch = images.reshape(-1, *images.shape[-3:]).contiguous()
+        normalized = torch.empty(batch.shape, dtype=torch.float32, device=batch.device)
+        if len(set(image_mean)) == 1 and len(set(image_std)) == 1:
+            # The same statistics for every channel: the conversion to float can normalize as well
+            scale, offset = 1 / image_std[0], -image_mean[0] / image_std[0]
+            _run_cvcuda_operator(cvcuda.convertto_into, normalized, batch, scale, offset)
+        else:
+            if batch.dtype != torch.float32:
+                # Convert into the output, which is then normalized in place
+                batch = _run_cvcuda_operator(cvcuda.convertto_into, normalized, batch)
+            scale = [1 / std for std in image_std]
+            _run_cvcuda_operator(cvcuda.normalize_into, normalized, batch, image_mean, scale)
+        return normalized.reshape(images.shape)
+
+
+_CVCUDA_CLASSES: dict[type, type] = {}
+
+
+def get_cvcuda_class(image_processor_class: type) -> type:
+    """
+    Get the CV-CUDA variant of a torchvision image processor class.
+
+    The variant inherits from the model class first and from [`CvcudaBackend`] second, so that the model's own
+    preprocessing logic is kept and the operations it delegates to its backend run on CV-CUDA. It keeps the name of
+    the class it derives from, so that saving it writes a configuration any backend can load.
+
+    Args:
+        image_processor_class (`type`):
+            An image processor class inheriting from [`TorchvisionBackend`].
+
+    Returns:
+        `type`: The CV-CUDA variant of `image_processor_class`. The same class is returned on every call.
+    """
+    is_torchvision_class = isinstance(image_processor_class, type) and issubclass(
+        image_processor_class, TorchvisionBackend
+    )
+    if not is_torchvision_class or getattr(image_processor_class, "is_dummy", False):
+        raise TypeError(f"{image_processor_class} is not a torchvision image processor class.")
+    if issubclass(image_processor_class, CvcudaBackend):
+        return image_processor_class
+
+    if image_processor_class not in _CVCUDA_CLASSES:
+        cvcuda_class = type(
+            image_processor_class.__name__,
+            (image_processor_class, CvcudaBackend),
+            {"__module__": image_processor_class.__module__, "__doc__": image_processor_class.__doc__},
+        )
+        cvcuda_class.__qualname__ = f"{image_processor_class.__qualname__}[cvcuda]"
+        _CVCUDA_CLASSES[image_processor_class] = cvcuda_class
+    return _CVCUDA_CLASSES[image_processor_class]
+
+
+def maybe_get_cvcuda_class(image_processor_class: type | None) -> type | None:
+    """Get the CV-CUDA variant of an image processor class, or the class itself when CV-CUDA cannot be used."""
+    if image_processor_class is None:
+        return None
+    is_torchvision_class = isinstance(image_processor_class, type) and issubclass(
+        image_processor_class, TorchvisionBackend
+    )
+    if not is_torchvision_class or getattr(image_processor_class, "is_dummy", False):
+        reason = f"{image_processor_class.__name__} does not use the torchvision backend"
+    elif not is_cvcuda_available():
+        reason = "CV-CUDA 0.19 or newer is not installed"
+    elif not torch.cuda.is_available():
+        reason = "no CUDA device is available"
+    else:
+        return get_cvcuda_class(image_processor_class)
+
+    logger.warning_once(
+        f"Requested cvcuda backend is not available: {reason}. Using {image_processor_class.__name__} as is."
+    )
+    return image_processor_class
 
 
 # Backward-compatible alias: allow referring to TorchvisionBackend as BaseImageProcessorFast

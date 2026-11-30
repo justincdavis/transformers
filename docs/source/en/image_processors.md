@@ -46,7 +46,7 @@ This guide covers the image processor class and how to preprocess images for vis
 
 ## Image processor classes
 
-Image processors use a backend-based architecture with two backends:
+Image processors use a backend-based architecture with two main backends:
 
 - [`TorchvisionBackend`] — the default [torchvision-backed](https://pytorch.org/vision/stable/index.html) implementation. GPU-accelerated and up to 33x faster than the PIL backend for batches of [torch.Tensor](https://pytorch.org/docs/stable/tensors.html) inputs. All models support this backend; newer models only support this one.
 - [`PilBackend`] — the PIL/NumPy alternative. Portable and CPU-only. Only available for older models, where it is useful to reproduce the exact numerical outputs of the original implementation.
@@ -146,6 +146,43 @@ The benchmarks are obtained from an [AWS EC2 g5.2xlarge](https://aws.amazon.com/
   <img src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/transformers/benchmark_results_full_pipeline_rt_detr_fast_batched.png" />
 </div>
 </details>
+
+## CV-CUDA backend processors
+
+> [!WARNING]
+> The CV-CUDA backend is experimental.
+
+[`CvcudaBackend`] runs resizing and normalization on [CV-CUDA](https://github.com/CVCUDA/CV-CUDA), a library of GPU kernels for computer vision. It extends the torchvision backend: images are still CUDA tensors, the preprocessing logic of each model is unchanged, and every other operation runs on torchvision.
+
+CV-CUDA only runs on NVIDIA GPUs. Install version 0.19 or newer, with the wheel that matches the CUDA version of your PyTorch build.
+
+```bash
+pip install cvcuda-cu13  # or cvcuda-cu12 for CUDA 12
+```
+
+Load an image processor with `backend="cvcuda"`. Every image processor with a torchvision backend supports it. If CV-CUDA or a CUDA device isn't available, the torchvision backend is loaded instead.
+
+```py
+from transformers import AutoImageProcessor
+
+image_processor = AutoImageProcessor.from_pretrained("llava-hf/llava-1.5-7b-hf", backend="cvcuda")
+```
+
+Images are moved to the current CUDA device and the outputs stay on it. Pass `device` to pick another CUDA device, a CPU device raises an error.
+
+```py
+inputs = image_processor(images, return_tensors="pt", device="cuda:1")
+```
+
+A resized image is within one intensity level (out of 255) of the torchvision backend running on a GPU. Models that resize with a Lanczos filter (Chameleon, Flava, Idefics3, SmolVLM) are the exception: the torchvision backend falls back to BICUBIC on a GPU, whereas CV-CUDA applies the Lanczos filter and matches the PIL backend instead.
+
+To use the image processor in a multimodal processor, pass it when loading the processor.
+
+```py
+from transformers import AutoProcessor
+
+processor = AutoProcessor.from_pretrained("llava-hf/llava-1.5-7b-hf", image_processor=image_processor)
+```
 
 ## Dynamic resolution
 

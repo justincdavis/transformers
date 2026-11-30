@@ -298,6 +298,43 @@ class AutoImageProcessorTest(unittest.TestCase):
             if CLIPConfig in IMAGE_PROCESSOR_MAPPING._extra_content:
                 del IMAGE_PROCESSOR_MAPPING._extra_content[CLIPConfig]
 
+    @require_torchvision
+    def test_cvcuda_class_is_derived_from_torchvision_class(self):
+        from transformers.image_processing_backends import CvcudaBackend, TorchvisionBackend, get_cvcuda_class
+
+        cvcuda_class = get_cvcuda_class(CLIPImageProcessor)
+        # The model class comes first, so that what it delegates to its backend lands on CV-CUDA
+        self.assertEqual(
+            cvcuda_class.__mro__[:4], (cvcuda_class, CLIPImageProcessor, CvcudaBackend, TorchvisionBackend)
+        )
+        self.assertEqual(cvcuda_class().backend, "cvcuda")
+        self.assertIs(get_cvcuda_class(CLIPImageProcessor), cvcuda_class)
+        self.assertIs(get_cvcuda_class(cvcuda_class), cvcuda_class)
+        with self.assertRaises(TypeError):
+            get_cvcuda_class(ViTImageProcessorPil)
+
+        # A CV-CUDA processor saves the configuration of the torchvision one, which any backend can load
+        with tempfile.TemporaryDirectory() as tmpdirname:
+            cvcuda_class().save_pretrained(tmpdirname)
+            image_processor_dict = json.load(open(Path(tmpdirname) / "preprocessor_config.json", encoding="utf-8"))
+            self.assertEqual(image_processor_dict["image_processor_type"], "CLIPImageProcessor")
+            self.assertIs(type(AutoImageProcessor.from_pretrained(tmpdirname)), CLIPImageProcessor)
+
+    @require_torchvision
+    def test_cvcuda_backend_falls_back_to_torchvision(self):
+        with tempfile.TemporaryDirectory() as tmpdirname:
+            json.dump(
+                {"image_processor_type": "CLIPImageProcessor", "processor_class": "CLIPProcessor"},
+                open(Path(tmpdirname) / "preprocessor_config.json", "w", encoding="utf-8"),
+            )
+            json.dump({"model_type": "clip"}, open(Path(tmpdirname) / "config.json", "w", encoding="utf-8"))
+
+            with patch("transformers.image_processing_backends.is_cvcuda_available", return_value=False):
+                image_processor = AutoImageProcessor.from_pretrained(tmpdirname, backend="cvcuda")
+
+        # Not the PIL class, although it comes first in the mapping of the model
+        self.assertIs(type(image_processor), CLIPImageProcessor)
+
     def test_from_pretrained_dynamic_image_processor_conflict(self):
         class NewImageProcessor(CLIPImageProcessor):
             is_local = True

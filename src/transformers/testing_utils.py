@@ -88,6 +88,7 @@ from .utils import (
     is_causal_conv1d_available,
     is_compressed_tensors_available,
     is_cv2_available,
+    is_cvcuda_available,
     is_cython_available,
     is_decord_available,
     is_detectron2_available,
@@ -536,6 +537,18 @@ def require_cv2(test_case):
 
     """
     return unittest.skipUnless(is_cv2_available(), "test requires OpenCV")(test_case)
+
+
+def require_cvcuda(test_case):
+    """
+    Decorator marking a test that requires CV-CUDA and a CUDA device.
+
+    These tests are skipped when CV-CUDA isn't installed or when the tests don't run on CUDA.
+
+    """
+    return unittest.skipUnless(is_cvcuda_available() and torch_device == "cuda", "test requires CV-CUDA and CUDA")(
+        test_case
+    )
 
 
 def require_levenshtein(test_case):

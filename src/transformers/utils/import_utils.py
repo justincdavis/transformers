@@ -887,6 +887,31 @@ def is_torchvision_greater_or_equal(library_version: str) -> bool:
     return version.parse(torchvision_version) >= version.parse(library_version)
 
 
+# CV-CUDA wheels are named after the CUDA major version they target, never after the `cvcuda` import name.
+_CVCUDA_DISTRIBUTION_NAMES = ("cvcuda-cu13", "cvcuda-cu12", "cvcuda")
+_CVCUDA_MIN_VERSION = "0.19.0"
+
+
+@lru_cache
+@_make_compile_constant
+def is_cvcuda_available() -> bool:
+    """Whether CV-CUDA is installed and recent enough to ship `cvcuda.tv`, which the CV-CUDA backend builds on.
+
+    Reads the version from the wheel metadata: importing `cvcuda` here would load its CUDA libraries on every
+    `import transformers`. Whether a GPU is actually usable is only checked when the backend is selected.
+    """
+    if not is_torchvision_available() or not _is_package_available("cvcuda")[0]:
+        return False
+    for distribution_name in _CVCUDA_DISTRIBUTION_NAMES:
+        try:
+            cvcuda_version = importlib.metadata.version(distribution_name)
+        except importlib.metadata.PackageNotFoundError:
+            continue
+        return version.parse(cvcuda_version) >= version.parse(_CVCUDA_MIN_VERSION)
+    # Importable but without metadata under a known name (a source build): the backend checks for `cvcuda.tv` itself.
+    return True
+
+
 @lru_cache
 @_make_compile_constant
 def is_galore_torch_available() -> bool:
@@ -2204,6 +2229,16 @@ Please note that you may need to restart your runtime after installation.
 """
 
 # docstyle-ignore
+CVCUDA_IMPORT_ERROR = """
+{0} requires the CV-CUDA library (version 0.19 or newer), along with Torchvision, but it was not found in your
+environment. Install the wheel that matches the CUDA version of your PyTorch build:
+```
+pip install cvcuda-cu13  # or cvcuda-cu12 for CUDA 12
+```
+CV-CUDA only runs on NVIDIA GPUs. Please note that you may need to restart your runtime after installation.
+"""
+
+# docstyle-ignore
 BS4_IMPORT_ERROR = """
 {0} requires the Beautiful Soup library but it was not found in your environment. You can install it with pip:
 `pip install beautifulsoup4`. Please note that you may need to restart your runtime after installation.
@@ -2449,6 +2484,7 @@ BACKENDS_MAPPING = OrderedDict(
         ("av", (is_av_available, AV_IMPORT_ERROR)),
         ("bs4", (is_bs4_available, BS4_IMPORT_ERROR)),
         ("cv2", (is_cv2_available, CV2_IMPORT_ERROR)),
+        ("cvcuda", (is_cvcuda_available, CVCUDA_IMPORT_ERROR)),
         ("datasets", (is_datasets_available, DATASETS_IMPORT_ERROR)),
         ("decord", (is_decord_available, DECORD_IMPORT_ERROR)),
         ("detectron2", (is_detectron2_available, DETECTRON2_IMPORT_ERROR)),

@@ -339,7 +339,7 @@ def get_image_processor_config(
 
 
 def _resolve_backend(backend: str | None, use_fast: bool | None, base_class_name: str | None) -> str:
-    """Resolve raw backend inputs to a concrete backend name ('torchvision' or 'pil').
+    """Resolve raw backend inputs to a concrete backend name ('torchvision', 'pil', or one given explicitly).
 
     Handles, in order:
     - Deprecated ``use_fast`` flag: warns and converts to an explicit backend string when no
@@ -384,6 +384,12 @@ def _load_class_with_fallback(mapping, backend):
     Returns:
         The loaded class, or None if no class could be loaded.
     """
+    if backend == "cvcuda" and mapping.get("cvcuda") is None:
+        # CV-CUDA classes are derived from the torchvision ones instead of being listed per model
+        from ...image_processing_backends import maybe_get_cvcuda_class
+
+        return maybe_get_cvcuda_class(_load_class_with_fallback(mapping, "torchvision"))
+
     backends_to_try = [backend] + [k for k in mapping if k != backend]
 
     for b in backends_to_try:
@@ -583,6 +589,8 @@ class AutoImageProcessor:
                 - `None`: Automatically select the best available backend (torchvision if available, otherwise pil)
                 - `"torchvision"`: Use Torchvision backend (GPU-accelerated, faster)
                 - `"pil"`: Use PIL backend (portable, CPU-only)
+                - `"cvcuda"`: Use CV-CUDA backend (experimental, NVIDIA GPUs only). Falls back to the Torchvision
+                  backend when CV-CUDA or a CUDA device is not available.
                 - Any custom backend name registered via `register()` method
             return_unused_kwargs (`bool`, *optional*, defaults to `False`):
                 If `False`, then this function returns just the final image processor object. If `True`, then this

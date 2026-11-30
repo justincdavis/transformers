@@ -129,6 +129,7 @@ from .import_utils import (
     is_compressed_tensors_available,
     is_cuda_platform,
     is_cv2_available,
+    is_cvcuda_available,
     is_cython_available,
     is_datasets_available,
     is_decord_available,

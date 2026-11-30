@@ -23,6 +23,7 @@ Image processors use a backend-based architecture. The class hierarchy is:
 - [`BaseImageProcessor`] — abstract base class (for backward compatibility only; do not instantiate directly)
   - [`TorchvisionBackend`] — the **default** [torchvision-backed](https://pytorch.org/vision/stable/index.html) backend. GPU-accelerated and significantly faster than the PIL backend. All models expose a `<Model>ImageProcessor` class that inherits from it.
   - [`PilBackend`] — the PIL/NumPy alternative backend. Portable, CPU-only. Only available for older models via a `<Model>ImageProcessorPil` class; useful when exact numerical parity with the original implementation is required.
+  - [`CvcudaBackend`] — an experimental [CV-CUDA](https://github.com/CVCUDA/CV-CUDA) backend for NVIDIA GPUs. It extends the torchvision backend and is selected with `backend="cvcuda"`; see [CV-CUDA backend processors](../image_processors#cv-cuda-backend-processors).
 
 Both backends expose the same API. Use the `backend` attribute to inspect which backend a loaded processor uses (e.g. `processor.backend == "torchvision"`).
 
@@ -94,3 +95,7 @@ These benchmarks were run on an [AWS EC2 g5.2xlarge instance](https://aws.amazon
 ## PilBackend
 
 [[autodoc]] image_processing_backends.PilBackend
+
+## CvcudaBackend
+
+[[autodoc]] image_processing_backends.CvcudaBackend
