@@ -587,6 +587,26 @@ class AutoFeatureExtractorTest(unittest.TestCase):
             second_processor = AutoProcessor.from_pretrained(tmp_dir)
             self.assertEqual(second_processor.__class__.__name__, processor.__class__.__name__)
 
+    @require_torch
+    @require_vision
+    def test_preprocessor_backend_only_selects_the_image_processor_backend(self):
+        # This processor also has a video processor and a tokenizer, which have backends of their own
+        model_id = "llava-hf/llava-onevision-qwen2-0.5b-ov-hf"
+        processor = AutoProcessor.from_pretrained(model_id, preprocessor_backend="pil")
+        self.assertEqual(processor.image_processor.backend, "pil")
+        self.assertIsInstance(processor.video_processor, LlavaOnevisionVideoProcessor)
+        self.assertEqual(processor.tokenizer.backend, "tokenizers")
+        self.assertNotIn("preprocessor_backend", processor.tokenizer.init_kwargs)
+
+        processor = AutoProcessor.from_pretrained(model_id, preprocessor_backend="torchvision")
+        self.assertEqual(processor.image_processor.backend, "torchvision")
+
+        # A checkpoint without a processor class loads its image processor
+        image_processor = AutoProcessor.from_pretrained(
+            "hf-internal-testing/tiny-random-convnext", preprocessor_backend="pil"
+        )
+        self.assertEqual(image_processor.__class__.__name__, "ConvNextImageProcessorPil")
+
     def test_processor_with_multiple_tokenizers_save_load(self):
         """Test that processors with multiple tokenizers save and load correctly."""
 

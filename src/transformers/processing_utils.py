@@ -1946,6 +1946,9 @@ class ProcessorMixin(PushToHubMixin):
                   [`~SequenceFeatureExtractor.save_pretrained`] method, e.g., `./my_model_directory/`.
                 - a path to a saved feature extractor JSON *file*, e.g.,
                   `./my_model_directory/preprocessor_config.json`.
+            preprocessor_backend (`str`, *optional*):
+                The backend of the image processor: `"pil"`, `"torchvision"` or `"cvcuda"`. It is passed to
+                [`AutoImageProcessor.from_pretrained`] as `backend` and to no other sub-processor.
             **kwargs
                 Additional keyword arguments passed along to both
                 [`~feature_extraction_utils.FeatureExtractionMixin.from_pretrained`] and
@@ -2079,6 +2082,8 @@ class ProcessorMixin(PushToHubMixin):
         # Remove subfolder from kwargs to avoid duplicate keyword arguments
         keys_to_remove = set({"return_unused_kwargs"})
         processor_sig = list(inspect.signature(cls.__init__).parameters)
+        # Unlike `backend`, which every sub-processor receives, this one only reaches the image processors
+        preprocessor_backend = kwargs.pop("preprocessor_backend", None)
 
         # get attributes from processor init signature
         sub_processors = cls.get_attributes()
@@ -2115,10 +2120,15 @@ class ProcessorMixin(PushToHubMixin):
                     )
                     auto_processor_class = cls.get_possibly_dynamic_module(sub_processor_class_name)
 
+                sub_processor_kwargs = {**kwargs, "return_unused_kwargs": True}
+                # A class hardcoded on the processor (see above) has a single backend, and no `backend` argument
+                is_auto_image_processor = auto_processor_class is MODALITY_TO_AUTOPROCESSOR_MAPPING["image_processor"]
+                if preprocessor_backend is not None and is_auto_image_processor:
+                    sub_processor_kwargs["backend"] = preprocessor_backend
                 sub_processor = auto_processor_class.from_pretrained(
                     pretrained_model_name_or_path,
                     processor_config=sub_processor_config,
-                    **{**kwargs, "return_unused_kwargs": True},
+                    **sub_processor_kwargs,
                 )
                 # Remote-code sub-processors may override `from_dict` / `from_pretrained` without supporting
                 # `return_unused_kwargs` and return the bare object: then none of the kwargs counts as used.

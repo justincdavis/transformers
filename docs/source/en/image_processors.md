@@ -62,6 +62,8 @@ The [AutoClass](./model_doc/auto) API provides a convenient method to load an im
 
 Use [`~AutoImageProcessor.from_pretrained`] with the `backend` argument to select the backend. When `backend` is omitted (the default), torchvision is picked when it is installed and PIL is used otherwise. Note that `backend="pil"` is only supported for older models; newer models only expose the torchvision backend.
 
+For a multimodal processor, pass `preprocessor_backend` to [`~AutoProcessor.from_pretrained`] instead. It takes the same values and only applies to the image processor.
+
 For the closest match to a model's training preprocessing, use the backend specified in its docs or training code. If the training pipeline uses PIL and the model supports both backends, pass `backend="pil"`. Switching backends can change resized pixel values, and Pillow or torchvision updates can also change them. For reproducible preprocessing, keep the backend and image-library versions fixed.
 
 > [!NOTE]
@@ -176,12 +178,12 @@ inputs = image_processor(images, return_tensors="pt", device="cuda:1")
 
 A resized image is within one intensity level (out of 255) of the torchvision backend running on a GPU. Models that resize with a Lanczos filter (Chameleon, Flava, Idefics3, SmolVLM) are the exception: the torchvision backend falls back to BICUBIC on a GPU, whereas CV-CUDA applies the Lanczos filter and matches the PIL backend instead.
 
-To use the image processor in a multimodal processor, pass it when loading the processor.
+To use the backend in a multimodal processor, pass `preprocessor_backend` when loading the processor. It selects the backend of the image processor only: the tokenizer and the video processor are loaded as usual.
 
 ```py
 from transformers import AutoProcessor
 
-processor = AutoProcessor.from_pretrained("llava-hf/llava-1.5-7b-hf", image_processor=image_processor)
+processor = AutoProcessor.from_pretrained("llava-hf/llava-1.5-7b-hf", preprocessor_backend="cvcuda")
 ```
 
 ## Dynamic resolution

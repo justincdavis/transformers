@@ -22,7 +22,7 @@ from pathlib import Path
 import numpy as np
 from parameterized import parameterized
 
-from transformers import AutoImageProcessor
+from transformers import AutoImageProcessor, AutoProcessor
 from transformers.image_utils import PILImageResampling, SizeDict
 from transformers.testing_utils import require_cvcuda, require_torch, require_vision
 from transformers.utils import is_torch_available, is_torchvision_available, is_vision_available
@@ -115,6 +115,18 @@ class CvcudaBackendTest(unittest.TestCase):
         self.assertEqual(image_processor(image, return_tensors="pt").pixel_values.device.type, "cuda")
         with self.assertRaises(ValueError):
             image_processor(image, device="cpu")
+
+    def test_auto_processor(self):
+        processor = AutoProcessor.from_pretrained(
+            "llava-hf/llava-onevision-qwen2-0.5b-ov-hf", preprocessor_backend="cvcuda"
+        )
+        self.assertEqual(processor.image_processor.backend, "cvcuda")
+        self.assertEqual(processor.tokenizer.backend, "tokenizers")
+
+        image = Image.fromarray(np.random.randint(0, 256, (60, 80, 3), dtype=np.uint8))
+        inputs = processor(images=image, text="<image>", return_tensors="pt")
+        self.assertEqual(inputs.pixel_values.device.type, "cuda")
+        self.assertEqual(inputs.input_ids.device.type, "cpu")
 
     def test_resize_matches_torchvision(self):
         sizes = [

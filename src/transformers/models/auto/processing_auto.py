@@ -184,6 +184,9 @@ class AutoProcessor:
                 Whether or not to allow for custom models defined on the Hub in their own modeling files. This option
                 should only be set to `True` for repositories you trust and in which you have read the code, as it will
                 execute code present on the Hub on your local machine.
+            preprocessor_backend (`str`, *optional*):
+                The backend of the image processor: `"pil"`, `"torchvision"` or `"cvcuda"`. It is passed to
+                [`AutoImageProcessor.from_pretrained`] as `backend` and to no other sub-processor.
             kwargs (`dict[str, Any]`, *optional*):
                 The values in kwargs of any keys which are feature extractor attributes will be used to override the
                 loaded values. Behavior concerning key/value pairs whose keys are *not* feature extractor attributes is
@@ -358,10 +361,14 @@ class AutoProcessor:
 
         # At this stage, there doesn't seem to be a `Processor` class available for this model.
         # Let's try the commonly available classes
+        preprocessor_backend = kwargs.pop("preprocessor_backend", None)
         for klass in (AutoTokenizer, AutoImageProcessor, AutoVideoProcessor, AutoFeatureExtractor):
+            klass_kwargs = kwargs
+            if klass is AutoImageProcessor and preprocessor_backend is not None:
+                klass_kwargs = {**kwargs, "backend": preprocessor_backend}
             try:
                 return klass.from_pretrained(
-                    pretrained_model_name_or_path, trust_remote_code=trust_remote_code, **kwargs
+                    pretrained_model_name_or_path, trust_remote_code=trust_remote_code, **klass_kwargs
                 )
             except Exception:
                 continue
