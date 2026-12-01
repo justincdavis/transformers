@@ -1,0 +1,1176 @@
+{
+  "environment": {
+    "gpu": "NVIDIA RTX PRO 2000 Blackwell Generation Laptop GPU",
+    "gpu_memory_gb": 8.0,
+    "driver": "597.01",
+    "cpu": "Intel(R) Core(TM) Ultra 7 265H",
+    "cpu_threads_torch": 16,
+    "os": "Linux 6.18.33.1-microsoft-standard-WSL2",
+    "python": "3.11.15",
+    "torch": "2.15.0+cu132",
+    "cuda": "13.2",
+    "torchvision": "0.29.2",
+    "cvcuda": "0.19.0",
+    "pillow": "13.0.0",
+    "transformers_commit": "7d59de5254"
+  },
+  "resize": [
+    {
+      "operation": "resize bilinear",
+      "input": "1 x 480p",
+      "output": "224x224",
+      "torchvision": {
+        "median_ms": 0.16803600010462105,
+        "p10_ms": 0.10092699994856957,
+        "p90_ms": 0.25861999893095344,
+        "iterations": 300,
+        "peak_extra_mb": 4.08984375
+      },
+      "cvcuda": {
+        "median_ms": 0.14175150045048213,
+        "p10_ms": 0.10722799925133586,
+        "p90_ms": 0.2026999991358025,
+        "iterations": 300,
+        "peak_extra_mb": 0.1435546875
+      }
+    },
+    {
+      "operation": "resize bilinear",
+      "input": "1 x 480p",
+      "output": "448x448",
+      "torchvision": {
+        "median_ms": 0.15124649871722795,
+        "p10_ms": 0.12692199925368186,
+        "p90_ms": 0.2212590006820392,
+        "iterations": 300,
+        "peak_extra_mb": 5.8125
+      },
+      "cvcuda": {
+        "median_ms": 0.13484199917002115,
+        "p10_ms": 0.11689799976011273,
+        "p90_ms": 0.24336999922525138,
+        "iterations": 300,
+        "peak_extra_mb": 0.57421875
+      }
+    },
+    {
+      "operation": "resize bilinear",
+      "input": "8 x 480p",
+      "output": "224x224",
+      "torchvision": {
+        "median_ms": 0.45251149913383415,
+        "p10_ms": 0.3928869991796091,
+        "p90_ms": 0.4927179998048814,
+        "iterations": 300,
+        "peak_extra_mb": 32.71875
+      },
+      "cvcuda": {
+        "median_ms": 0.11625150000327267,
+        "p10_ms": 0.10371200005465653,
+        "p90_ms": 0.23057099861034658,
+        "iterations": 300,
+        "peak_extra_mb": 1.1484375
+      }
+    },
+    {
+      "operation": "resize bilinear",
+      "input": "8 x 480p",
+      "output": "448x448",
+      "torchvision": {
+        "median_ms": 0.7272740003827494,
+        "p10_ms": 0.7052960008877562,
+        "p90_ms": 0.8314639999298379,
+        "iterations": 300,
+        "peak_extra_mb": 46.5
+      },
+      "cvcuda": {
+        "median_ms": 0.15201350015559,
+        "p10_ms": 0.14203099999576807,
+        "p90_ms": 0.17407599989383016,
+        "iterations": 300,
+        "peak_extra_mb": 4.59375
+      }
+    },
+    {
+      "operation": "resize bilinear",
+      "input": "32 x 480p",
+      "output": "224x224",
+      "torchvision": {
+        "median_ms": 1.5293895003196667,
+        "p10_ms": 1.4533049998135539,
+        "p90_ms": 1.7839150004874682,
+        "iterations": 300,
+        "peak_extra_mb": 130.875
+      },
+      "cvcuda": {
+        "median_ms": 0.4247520000717486,
+        "p10_ms": 0.38570699871343095,
+        "p90_ms": 0.4961750000802567,
+        "iterations": 300,
+        "peak_extra_mb": 9.1875
+      }
+    },
+    {
+      "operation": "resize bilinear",
+      "input": "32 x 480p",
+      "output": "448x448",
+      "torchvision": {
+        "median_ms": 3.3741130009730114,
+        "p10_ms": 3.187059000993031,
+        "p90_ms": 3.6068400004296564,
+        "iterations": 295,
+        "peak_extra_mb": 186.5
+      },
+      "cvcuda": {
+        "median_ms": 0.7946714995341608,
+        "p10_ms": 0.7314889990084339,
+        "p90_ms": 0.9209269992425106,
+        "iterations": 300,
+        "peak_extra_mb": 36.75
+      }
+    },
+    {
+      "operation": "resize bilinear",
+      "input": "1 x 1080p",
+      "output": "224x224",
+      "torchvision": {
+        "median_ms": 0.2246844996989239,
+        "p10_ms": 0.20621899966499768,
+        "p90_ms": 0.2690959991014097,
+        "iterations": 300,
+        "peak_extra_mb": 24.57421875
+      },
+      "cvcuda": {
+        "median_ms": 0.1225200003318605,
+        "p10_ms": 0.08805700053926557,
+        "p90_ms": 0.2148670009773923,
+        "iterations": 300,
+        "peak_extra_mb": 0.1435546875
+      }
+    },
+    {
+      "operation": "resize bilinear",
+      "input": "1 x 1080p",
+      "output": "448x448",
+      "torchvision": {
+        "median_ms": 0.27795650021289475,
+        "p10_ms": 0.27179999960935675,
+        "p90_ms": 0.33652100137260277,
+        "iterations": 300,
+        "peak_extra_mb": 26.296875
+      },
+      "cvcuda": {
+        "median_ms": 0.14244749945646618,
+        "p10_ms": 0.1133699988713488,
+        "p90_ms": 0.212954000744503,
+        "iterations": 300,
+        "peak_extra_mb": 0.57421875
+      }
+    },
+    {
+      "operation": "resize bilinear",
+      "input": "8 x 1080p",
+      "output": "224x224",
+      "torchvision": {
+        "median_ms": 1.9676835008795024,
+        "p10_ms": 1.9197569999960251,
+        "p90_ms": 2.137220999429701,
+        "iterations": 300,
+        "peak_extra_mb": 194.59375
+      },
+      "cvcuda": {
+        "median_ms": 0.45630050044564996,
+        "p10_ms": 0.3883080007653916,
+        "p90_ms": 0.5711210014851531,
+        "iterations": 300,
+        "peak_extra_mb": 2.296875
+      }
+    },
+    {
+      "operation": "resize bilinear",
+      "input": "8 x 1080p",
+      "output": "448x448",
+      "torchvision": {
+        "median_ms": 2.371493999817176,
+        "p10_ms": 2.2094070009188727,
+        "p90_ms": 2.686797999558621,
+        "iterations": 300,
+        "peak_extra_mb": 208.375
+      },
+      "cvcuda": {
+        "median_ms": 0.6510060002256068,
+        "p10_ms": 0.5886940016353037,
+        "p90_ms": 0.773806001234334,
+        "iterations": 300,
+        "peak_extra_mb": 9.1875
+      }
+    },
+    {
+      "operation": "resize bilinear",
+      "input": "32 x 1080p",
+      "output": "224x224",
+      "torchvision": {
+        "median_ms": 7.9131890006465255,
+        "p10_ms": 7.493290000638808,
+        "p90_ms": 9.171759000309976,
+        "iterations": 124,
+        "peak_extra_mb": 778.375
+      },
+      "cvcuda": {
+        "median_ms": 1.4011674993525958,
+        "p10_ms": 1.3468090000969823,
+        "p90_ms": 1.5219109991448931,
+        "iterations": 300,
+        "peak_extra_mb": 9.1875
+      }
+    },
+    {
+      "operation": "resize bilinear",
+      "input": "32 x 1080p",
+      "output": "448x448",
+      "torchvision": {
+        "median_ms": 9.352359998956672,
+        "p10_ms": 9.05772700025409,
+        "p90_ms": 10.313838000001851,
+        "iterations": 105,
+        "peak_extra_mb": 834.0
+      },
+      "cvcuda": {
+        "median_ms": 1.9605569996201666,
+        "p10_ms": 1.908262000142713,
+        "p90_ms": 2.106631000060588,
+        "iterations": 300,
+        "peak_extra_mb": 36.75
+      }
+    },
+    {
+      "operation": "resize bilinear",
+      "input": "1 x 4K",
+      "output": "224x224",
+      "torchvision": {
+        "median_ms": 1.3485839999702876,
+        "p10_ms": 1.3147659992682748,
+        "p90_ms": 1.4554190001945244,
+        "iterations": 300,
+        "peak_extra_mb": 95.49609375
+      },
+      "cvcuda": {
+        "median_ms": 0.5156420011189766,
+        "p10_ms": 0.4470450003282167,
+        "p90_ms": 0.6931509997230023,
+        "iterations": 300,
+        "peak_extra_mb": 0.287109375
+      }
+    },
+    {
+      "operation": "resize bilinear",
+      "input": "1 x 4K",
+      "output": "448x448",
+      "torchvision": {
+        "median_ms": 1.081471500583575,
+        "p10_ms": 1.003194000077201,
+        "p90_ms": 1.244733999556047,
+        "iterations": 300,
+        "peak_extra_mb": 97.21875
+      },
+      "cvcuda": {
+        "median_ms": 0.22984550105320523,
+        "p10_ms": 0.2064139989670366,
+        "p90_ms": 0.3393059996597003,
+        "iterations": 300,
+        "peak_extra_mb": 0.57421875
+      }
+    },
+    {
+      "operation": "resize bilinear",
+      "input": "8 x 4K",
+      "output": "224x224",
+      "torchvision": {
+        "median_ms": 10.18190600007074,
+        "p10_ms": 9.97433100019407,
+        "p90_ms": 12.566663001052802,
+        "iterations": 93,
+        "peak_extra_mb": 764.59375
+      },
+      "cvcuda": {
+        "median_ms": 3.2332515002053697,
+        "p10_ms": 2.93565399988438,
+        "p90_ms": 3.634679998867796,
+        "iterations": 300,
+        "peak_extra_mb": 2.44921875
+      }
+    },
+    {
+      "operation": "resize bilinear",
+      "input": "8 x 4K",
+      "output": "448x448",
+      "torchvision": {
+        "median_ms": 8.358656500604411,
+        "p10_ms": 8.141836000504554,
+        "p90_ms": 8.896612000171444,
+        "iterations": 118,
+        "peak_extra_mb": 778.375
+      },
+      "cvcuda": {
+        "median_ms": 1.5924449999147328,
+        "p10_ms": 1.5511279998463579,
+        "p90_ms": 1.7633810002735117,
+        "iterations": 300,
+        "peak_extra_mb": 9.1875
+      }
+    },
+    {
+      "operation": "resize bicubic",
+      "input": "1 x 480p",
+      "output": "224x224",
+      "torchvision": {
+        "median_ms": 0.12067399984516669,
+        "p10_ms": 0.11746900054276921,
+        "p90_ms": 0.13534000026993454,
+        "iterations": 300,
+        "peak_extra_mb": 4.08984375
+      },
+      "cvcuda": {
+        "median_ms": 0.07834549978724681,
+        "p10_ms": 0.06782300079066772,
+        "p90_ms": 0.13394599955063313,
+        "iterations": 300,
+        "peak_extra_mb": 0.1435546875
+      }
+    },
+    {
+      "operation": "resize bicubic",
+      "input": "1 x 480p",
+      "output": "448x448",
+      "torchvision": {
+        "median_ms": 0.15725649882369908,
+        "p10_ms": 0.15132799853745382,
+        "p90_ms": 0.19917899953725282,
+        "iterations": 300,
+        "peak_extra_mb": 5.8125
+      },
+      "cvcuda": {
+        "median_ms": 0.12102300115657272,
+        "p10_ms": 0.09399900045536924,
+        "p90_ms": 0.17508500059193466,
+        "iterations": 300,
+        "peak_extra_mb": 0.57421875
+      }
+    },
+    {
+      "operation": "resize bicubic",
+      "input": "8 x 480p",
+      "output": "224x224",
+      "torchvision": {
+        "median_ms": 0.6139209999673767,
+        "p10_ms": 0.5940329992881743,
+        "p90_ms": 0.6882559991936432,
+        "iterations": 300,
+        "peak_extra_mb": 32.71875
+      },
+      "cvcuda": {
+        "median_ms": 0.1473894999435288,
+        "p10_ms": 0.13588799993158318,
+        "p90_ms": 0.2452080007060431,
+        "iterations": 300,
+        "peak_extra_mb": 1.1484375
+      }
+    },
+    {
+      "operation": "resize bicubic",
+      "input": "8 x 480p",
+      "output": "448x448",
+      "torchvision": {
+        "median_ms": 1.0400419996585697,
+        "p10_ms": 1.0077469996758737,
+        "p90_ms": 1.1472899986983975,
+        "iterations": 300,
+        "peak_extra_mb": 46.5
+      },
+      "cvcuda": {
+        "median_ms": 0.2435494998280774,
+        "p10_ms": 0.2103220012941165,
+        "p90_ms": 0.35052099883614574,
+        "iterations": 300,
+        "peak_extra_mb": 9.1875
+      }
+    },
+    {
+      "operation": "resize bicubic",
+      "input": "32 x 480p",
+      "output": "224x224",
+      "torchvision": {
+        "median_ms": 2.39722999958758,
+        "p10_ms": 2.3068070004228503,
+        "p90_ms": 2.6109709997399477,
+        "iterations": 300,
+        "peak_extra_mb": 130.875
+      },
+      "cvcuda": {
+        "median_ms": 0.569423499655386,
+        "p10_ms": 0.5139419990882743,
+        "p90_ms": 0.6432019999920158,
+        "iterations": 300,
+        "peak_extra_mb": 4.59375
+      }
+    },
+    {
+      "operation": "resize bicubic",
+      "input": "32 x 480p",
+      "output": "448x448",
+      "torchvision": {
+        "median_ms": 5.202592498790182,
+        "p10_ms": 5.06776000111131,
+        "p90_ms": 5.41336400056025,
+        "iterations": 192,
+        "peak_extra_mb": 186.5
+      },
+      "cvcuda": {
+        "median_ms": 0.9777029999895603,
+        "p10_ms": 0.9139370013144799,
+        "p90_ms": 1.094343000659137,
+        "iterations": 300,
+        "peak_extra_mb": 36.75
+      }
+    },
+    {
+      "operation": "resize bicubic",
+      "input": "1 x 1080p",
+      "output": "224x224",
+      "torchvision": {
+        "median_ms": 0.47201000052154996,
+        "p10_ms": 0.4567400010273559,
+        "p90_ms": 0.5082679999759421,
+        "iterations": 300,
+        "peak_extra_mb": 24.57421875
+      },
+      "cvcuda": {
+        "median_ms": 0.20907850012008566,
+        "p10_ms": 0.19321299987495877,
+        "p90_ms": 0.2811430003930582,
+        "iterations": 300,
+        "peak_extra_mb": 0.1435546875
+      }
+    },
+    {
+      "operation": "resize bicubic",
+      "input": "1 x 1080p",
+      "output": "448x448",
+      "torchvision": {
+        "median_ms": 0.4702420001194696,
+        "p10_ms": 0.44465700011642184,
+        "p90_ms": 0.5289460004860302,
+        "iterations": 300,
+        "peak_extra_mb": 26.296875
+      },
+      "cvcuda": {
+        "median_ms": 0.13800800024910131,
+        "p10_ms": 0.12476799929572735,
+        "p90_ms": 0.2434250000078464,
+        "iterations": 300,
+        "peak_extra_mb": 0.57421875
+      }
+    },
+    {
+      "operation": "resize bicubic",
+      "input": "8 x 1080p",
+      "output": "224x224",
+      "torchvision": {
+        "median_ms": 3.9775389996066224,
+        "p10_ms": 3.72468299974571,
+        "p90_ms": 4.602950999469613,
+        "iterations": 245,
+        "peak_extra_mb": 194.59375
+      },
+      "cvcuda": {
+        "median_ms": 1.1347055005899165,
+        "p10_ms": 1.0971800002153032,
+        "p90_ms": 1.2855330005550059,
+        "iterations": 300,
+        "peak_extra_mb": 2.296875
+      }
+    },
+    {
+      "operation": "resize bicubic",
+      "input": "8 x 1080p",
+      "output": "448x448",
+      "torchvision": {
+        "median_ms": 3.822729000603431,
+        "p10_ms": 3.617049000240513,
+        "p90_ms": 4.128843000216875,
+        "iterations": 257,
+        "peak_extra_mb": 208.375
+      },
+      "cvcuda": {
+        "median_ms": 0.6715499994243146,
+        "p10_ms": 0.6264200001169229,
+        "p90_ms": 0.8471849996567471,
+        "iterations": 300,
+        "peak_extra_mb": 9.1875
+      }
+    },
+    {
+      "operation": "resize bicubic",
+      "input": "32 x 1080p",
+      "output": "224x224",
+      "torchvision": {
+        "median_ms": 15.423024500705651,
+        "p10_ms": 14.73871300004248,
+        "p90_ms": 18.008773999099503,
+        "iterations": 64,
+        "peak_extra_mb": 778.375
+      },
+      "cvcuda": {
+        "median_ms": 4.308928999307682,
+        "p10_ms": 4.107607001060387,
+        "p90_ms": 5.010984001273755,
+        "iterations": 225,
+        "peak_extra_mb": 9.1875
+      }
+    },
+    {
+      "operation": "resize bicubic",
+      "input": "32 x 1080p",
+      "output": "448x448",
+      "torchvision": {
+        "median_ms": 15.676087999963784,
+        "p10_ms": 15.14626700009103,
+        "p90_ms": 16.71763099875534,
+        "iterations": 64,
+        "peak_extra_mb": 834.0
+      },
+      "cvcuda": {
+        "median_ms": 2.3049840001476696,
+        "p10_ms": 2.211913000792265,
+        "p90_ms": 2.4824959982652217,
+        "iterations": 300,
+        "peak_extra_mb": 36.75
+      }
+    },
+    {
+      "operation": "resize bicubic",
+      "input": "1 x 4K",
+      "output": "224x224",
+      "torchvision": {
+        "median_ms": 2.4641210002300795,
+        "p10_ms": 2.400647001195466,
+        "p90_ms": 2.6144060011574766,
+        "iterations": 300,
+        "peak_extra_mb": 95.49609375
+      },
+      "cvcuda": {
+        "median_ms": 0.9250465000150143,
+        "p10_ms": 0.8731060006539337,
+        "p90_ms": 1.029791999826557,
+        "iterations": 300,
+        "peak_extra_mb": 0.287109375
+      }
+    },
+    {
+      "operation": "resize bicubic",
+      "input": "1 x 4K",
+      "output": "448x448",
+      "torchvision": {
+        "median_ms": 1.9945515005019843,
+        "p10_ms": 1.941151000210084,
+        "p90_ms": 2.1538709988817573,
+        "iterations": 300,
+        "peak_extra_mb": 97.21875
+      },
+      "cvcuda": {
+        "median_ms": 0.6423704999178881,
+        "p10_ms": 0.5926860012550605,
+        "p90_ms": 0.7597519997943891,
+        "iterations": 300,
+        "peak_extra_mb": 0.57421875
+      }
+    },
+    {
+      "operation": "resize bicubic",
+      "input": "8 x 4K",
+      "output": "224x224",
+      "torchvision": {
+        "median_ms": 19.098388999736926,
+        "p10_ms": 18.824881999535137,
+        "p90_ms": 23.326055001234636,
+        "iterations": 50,
+        "peak_extra_mb": 764.59375
+      },
+      "cvcuda": {
+        "median_ms": 5.174898001314432,
+        "p10_ms": 4.79346300016914,
+        "p90_ms": 5.849290000696783,
+        "iterations": 190,
+        "peak_extra_mb": 2.44921875
+      }
+    },
+    {
+      "operation": "resize bicubic",
+      "input": "8 x 4K",
+      "output": "448x448",
+      "torchvision": {
+        "median_ms": 15.806700001121499,
+        "p10_ms": 15.06703999984893,
+        "p90_ms": 17.104485001254943,
+        "iterations": 63,
+        "peak_extra_mb": 778.375
+      },
+      "cvcuda": {
+        "median_ms": 4.4302709993644385,
+        "p10_ms": 4.126132000237703,
+        "p90_ms": 4.90752999940014,
+        "iterations": 222,
+        "peak_extra_mb": 9.1875
+      }
+    },
+    {
+      "operation": "resize bicubic",
+      "input": "1 x 224x224",
+      "output": "448x448",
+      "torchvision": {
+        "median_ms": 0.1900039997053682,
+        "p10_ms": 0.1543990001664497,
+        "p90_ms": 0.25188899962813593,
+        "iterations": 300,
+        "peak_extra_mb": 2.87109375
+      },
+      "cvcuda": {
+        "median_ms": 0.14485049996437738,
+        "p10_ms": 0.09293199946114328,
+        "p90_ms": 0.1884539997263346,
+        "iterations": 300,
+        "peak_extra_mb": 0.57421875
+      }
+    },
+    {
+      "operation": "resize bicubic",
+      "input": "8 x 224x224",
+      "output": "448x448",
+      "torchvision": {
+        "median_ms": 0.7214639999801875,
+        "p10_ms": 0.7082689990056679,
+        "p90_ms": 0.7773100005579181,
+        "iterations": 300,
+        "peak_extra_mb": 22.96875
+      },
+      "cvcuda": {
+        "median_ms": 0.1378960005240515,
+        "p10_ms": 0.12465500003600027,
+        "p90_ms": 0.15746400094940327,
+        "iterations": 300,
+        "peak_extra_mb": 9.1875
+      }
+    },
+    {
+      "operation": "resize bicubic",
+      "input": "32 x 224x224",
+      "output": "448x448",
+      "torchvision": {
+        "median_ms": 4.019384999992326,
+        "p10_ms": 3.890030000547995,
+        "p90_ms": 4.359458000180894,
+        "iterations": 245,
+        "peak_extra_mb": 91.875
+      },
+      "cvcuda": {
+        "median_ms": 0.507650999679754,
+        "p10_ms": 0.4425549996085465,
+        "p90_ms": 0.6409569996321807,
+        "iterations": 300,
+        "peak_extra_mb": 36.75
+      }
+    }
+  ],
+  "lanczos": [
+    {
+      "operation": "resize lanczos",
+      "input": "1 x 480p",
+      "output": "384x384",
+      "pil_cpu": {
+        "median_ms": 2.8060494996680063,
+        "p10_ms": 2.780733000690816,
+        "p90_ms": 3.128590000414988,
+        "iterations": 300
+      },
+      "torchvision_cpu": {
+        "median_ms": 0.6735350007147645,
+        "p10_ms": 0.6510530001833104,
+        "p90_ms": 0.7237630015879404,
+        "iterations": 300
+      },
+      "cvcuda": {
+        "median_ms": 0.10462549926160136,
+        "p10_ms": 0.09584700092091225,
+        "p90_ms": 0.16383199908887036,
+        "iterations": 300,
+        "peak_extra_mb": 0.421875
+      }
+    },
+    {
+      "operation": "resize lanczos",
+      "input": "8 x 480p",
+      "output": "384x384",
+      "pil_cpu": {
+        "median_ms": 25.36441900065256,
+        "p10_ms": 23.296103998291073,
+        "p90_ms": 36.437417000342975,
+        "iterations": 36
+      },
+      "torchvision_cpu": {
+        "median_ms": 4.872388000876526,
+        "p10_ms": 4.627359998266911,
+        "p90_ms": 6.692216998999356,
+        "iterations": 187
+      },
+      "cvcuda": {
+        "median_ms": 0.2117649992214865,
+        "p10_ms": 0.1981170007638866,
+        "p90_ms": 0.2815910011122469,
+        "iterations": 300,
+        "peak_extra_mb": 3.375
+      }
+    },
+    {
+      "operation": "resize lanczos",
+      "input": "1 x 1080p",
+      "output": "384x384",
+      "pil_cpu": {
+        "median_ms": 14.091190998442471,
+        "p10_ms": 13.671769000211498,
+        "p90_ms": 17.38153799851716,
+        "iterations": 67
+      },
+      "torchvision_cpu": {
+        "median_ms": 2.947642000435735,
+        "p10_ms": 2.776000001176726,
+        "p90_ms": 5.096793998745852,
+        "iterations": 287
+      },
+      "cvcuda": {
+        "median_ms": 0.21416849995148368,
+        "p10_ms": 0.18249999993713573,
+        "p90_ms": 0.24251399918284733,
+        "iterations": 300,
+        "peak_extra_mb": 0.421875
+      }
+    },
+    {
+      "operation": "resize lanczos",
+      "input": "8 x 1080p",
+      "output": "384x384",
+      "pil_cpu": {
+        "median_ms": 121.22465900029056,
+        "p10_ms": 113.80385600023146,
+        "p90_ms": 127.48510699930193,
+        "iterations": 9
+      },
+      "torchvision_cpu": {
+        "median_ms": 21.046473000751575,
+        "p10_ms": 20.25757900082681,
+        "p90_ms": 28.452500999264885,
+        "iterations": 43
+      },
+      "cvcuda": {
+        "median_ms": 0.7552345005024108,
+        "p10_ms": 0.6664619995717658,
+        "p90_ms": 3.8911419997020857,
+        "iterations": 300,
+        "peak_extra_mb": 7.3173828125
+      }
+    },
+    {
+      "operation": "resize lanczos",
+      "input": "1 x 4K",
+      "output": "384x384",
+      "pil_cpu": {
+        "median_ms": 45.25069749979593,
+        "p10_ms": 43.517279000298004,
+        "p90_ms": 51.16410300070129,
+        "iterations": 22
+      },
+      "torchvision_cpu": {
+        "median_ms": 11.132850499961933,
+        "p10_ms": 10.829789998751949,
+        "p90_ms": 14.97645699964778,
+        "iterations": 84
+      },
+      "cvcuda": {
+        "median_ms": 0.4919834991596872,
+        "p10_ms": 0.4726999995909864,
+        "p90_ms": 0.5781020008726045,
+        "iterations": 300,
+        "peak_extra_mb": 0.84375
+      }
+    },
+    {
+      "operation": "resize lanczos",
+      "input": "8 x 4K",
+      "output": "384x384",
+      "pil_cpu": {
+        "median_ms": 361.6176549985539,
+        "p10_ms": 356.4424329997564,
+        "p90_ms": 366.2583759996778,
+        "iterations": 5
+      },
+      "torchvision_cpu": {
+        "median_ms": 90.76456599996163,
+        "p10_ms": 83.2102179992944,
+        "p90_ms": 93.68206700128212,
+        "iterations": 12
+      },
+      "cvcuda": {
+        "median_ms": 3.247806000217679,
+        "p10_ms": 3.107479000391322,
+        "p90_ms": 3.9759109986334806,
+        "iterations": 264,
+        "peak_extra_mb": 6.75
+      }
+    }
+  ],
+  "normalize": [
+    {
+      "operation": "rescale+normalize, per-channel (CLIP)",
+      "input": "1 x 224x224",
+      "output": "float32",
+      "torchvision": {
+        "median_ms": 0.10538849983277032,
+        "p10_ms": 0.06192799992277287,
+        "p90_ms": 0.16371200035791844,
+        "iterations": 300,
+        "peak_extra_mb": 0.57421875
+      },
+      "cvcuda": {
+        "median_ms": 0.17606300025363453,
+        "p10_ms": 0.137249999170308,
+        "p90_ms": 0.2862759993149666,
+        "iterations": 300,
+        "peak_extra_mb": 0.57421875
+      }
+    },
+    {
+      "operation": "rescale+normalize, per-channel (CLIP)",
+      "input": "1 x 448x448",
+      "output": "float32",
+      "torchvision": {
+        "median_ms": 0.08244950004154816,
+        "p10_ms": 0.06643200140388217,
+        "p90_ms": 0.13341999874683097,
+        "iterations": 300,
+        "peak_extra_mb": 2.296875
+      },
+      "cvcuda": {
+        "median_ms": 0.09998000041377963,
+        "p10_ms": 0.08426900058111642,
+        "p90_ms": 0.1260900007764576,
+        "iterations": 300,
+        "peak_extra_mb": 2.296875
+      }
+    },
+    {
+      "operation": "rescale+normalize, per-channel (CLIP)",
+      "input": "8 x 224x224",
+      "output": "float32",
+      "torchvision": {
+        "median_ms": 0.09341199984191917,
+        "p10_ms": 0.07664899931114633,
+        "p90_ms": 0.1322999996773433,
+        "iterations": 300,
+        "peak_extra_mb": 4.59375
+      },
+      "cvcuda": {
+        "median_ms": 0.11912850004591746,
+        "p10_ms": 0.09153400060313288,
+        "p90_ms": 0.2353410000068834,
+        "iterations": 300,
+        "peak_extra_mb": 4.59375
+      }
+    },
+    {
+      "operation": "rescale+normalize, per-channel (CLIP)",
+      "input": "8 x 448x448",
+      "output": "float32",
+      "torchvision": {
+        "median_ms": 0.23335350124398246,
+        "p10_ms": 0.20927800142089836,
+        "p90_ms": 0.286643999061198,
+        "iterations": 300,
+        "peak_extra_mb": 18.375
+      },
+      "cvcuda": {
+        "median_ms": 0.22559949957212666,
+        "p10_ms": 0.16139699982886668,
+        "p90_ms": 0.34971700006281026,
+        "iterations": 300,
+        "peak_extra_mb": 18.375
+      }
+    },
+    {
+      "operation": "rescale+normalize, per-channel (CLIP)",
+      "input": "32 x 224x224",
+      "output": "float32",
+      "torchvision": {
+        "median_ms": 0.23500850056734635,
+        "p10_ms": 0.21540099987760186,
+        "p90_ms": 0.258367999776965,
+        "iterations": 300,
+        "peak_extra_mb": 18.375
+      },
+      "cvcuda": {
+        "median_ms": 0.14463049956248142,
+        "p10_ms": 0.137799001095118,
+        "p90_ms": 0.15878900012467057,
+        "iterations": 300,
+        "peak_extra_mb": 18.375
+      }
+    },
+    {
+      "operation": "rescale+normalize, per-channel (CLIP)",
+      "input": "32 x 448x448",
+      "output": "float32",
+      "torchvision": {
+        "median_ms": 1.4024799993421766,
+        "p10_ms": 1.3823830013279803,
+        "p90_ms": 1.4668679996248102,
+        "iterations": 300,
+        "peak_extra_mb": 73.5
+      },
+      "cvcuda": {
+        "median_ms": 0.886540499777766,
+        "p10_ms": 0.8729780001885956,
+        "p90_ms": 0.9100729985220823,
+        "iterations": 300,
+        "peak_extra_mb": 74.0
+      }
+    },
+    {
+      "operation": "rescale+normalize, uniform (SigLIP)",
+      "input": "1 x 224x224",
+      "output": "float32",
+      "torchvision": {
+        "median_ms": 0.0934684994717827,
+        "p10_ms": 0.042764999307109974,
+        "p90_ms": 0.20261000099708326,
+        "iterations": 300,
+        "peak_extra_mb": 0.57421875
+      },
+      "cvcuda": {
+        "median_ms": 0.11505749989737524,
+        "p10_ms": 0.08579200039093848,
+        "p90_ms": 0.18675499995879363,
+        "iterations": 300,
+        "peak_extra_mb": 0.57421875
+      }
+    },
+    {
+      "operation": "rescale+normalize, uniform (SigLIP)",
+      "input": "1 x 448x448",
+      "output": "float32",
+      "torchvision": {
+        "median_ms": 0.07051949978631455,
+        "p10_ms": 0.06021999979566317,
+        "p90_ms": 0.14046300020709168,
+        "iterations": 300,
+        "peak_extra_mb": 2.296875
+      },
+      "cvcuda": {
+        "median_ms": 0.12551199961308157,
+        "p10_ms": 0.0956919993768679,
+        "p90_ms": 0.1750249994074693,
+        "iterations": 300,
+        "peak_extra_mb": 2.296875
+      }
+    },
+    {
+      "operation": "rescale+normalize, uniform (SigLIP)",
+      "input": "8 x 224x224",
+      "output": "float32",
+      "torchvision": {
+        "median_ms": 0.09608649907022482,
+        "p10_ms": 0.07785299931128975,
+        "p90_ms": 0.1525509997009067,
+        "iterations": 300,
+        "peak_extra_mb": 4.59375
+      },
+      "cvcuda": {
+        "median_ms": 0.08363699998881202,
+        "p10_ms": 0.07262200051627588,
+        "p90_ms": 0.10775800001283642,
+        "iterations": 300,
+        "peak_extra_mb": 4.59375
+      }
+    },
+    {
+      "operation": "rescale+normalize, uniform (SigLIP)",
+      "input": "8 x 448x448",
+      "output": "float32",
+      "torchvision": {
+        "median_ms": 0.22831250134913716,
+        "p10_ms": 0.21329099945432972,
+        "p90_ms": 0.2770039991446538,
+        "iterations": 300,
+        "peak_extra_mb": 18.375
+      },
+      "cvcuda": {
+        "median_ms": 0.17904800006363075,
+        "p10_ms": 0.11342200014041737,
+        "p90_ms": 0.2457409991620807,
+        "iterations": 300,
+        "peak_extra_mb": 18.375
+      }
+    },
+    {
+      "operation": "rescale+normalize, uniform (SigLIP)",
+      "input": "32 x 224x224",
+      "output": "float32",
+      "torchvision": {
+        "median_ms": 0.23890199918241706,
+        "p10_ms": 0.21734800066042226,
+        "p90_ms": 0.29169499975978397,
+        "iterations": 300,
+        "peak_extra_mb": 18.375
+      },
+      "cvcuda": {
+        "median_ms": 0.11570699916774174,
+        "p10_ms": 0.10722300066845492,
+        "p90_ms": 0.1338460006081732,
+        "iterations": 300,
+        "peak_extra_mb": 37.25
+      }
+    },
+    {
+      "operation": "rescale+normalize, uniform (SigLIP)",
+      "input": "32 x 448x448",
+      "output": "float32",
+      "torchvision": {
+        "median_ms": 1.4091144994381466,
+        "p10_ms": 1.359197000056156,
+        "p90_ms": 1.4899249999871245,
+        "iterations": 300,
+        "peak_extra_mb": 74.0
+      },
+      "cvcuda": {
+        "median_ms": 0.4768880007759435,
+        "p10_ms": 0.4160680000495631,
+        "p90_ms": 0.5997120006213663,
+        "iterations": 300,
+        "peak_extra_mb": 148.0
+      }
+    }
+  ],
+  "crop_and_pad": [
+    {
+      "operation": "center crop",
+      "input": "1 x 448x448",
+      "output": "336x336",
+      "torchvision": {
+        "median_ms": 0.005359499482437968,
+        "p10_ms": 0.005178999344934709,
+        "p90_ms": 0.0066069987951777875,
+        "iterations": 300,
+        "peak_extra_mb": 0.0
+      },
+      "cvcuda": {
+        "median_ms": 0.09424499967281008,
+        "p10_ms": 0.05992099977447651,
+        "p90_ms": 0.1343020012427587,
+        "iterations": 300,
+        "peak_extra_mb": 0.0
+      }
+    },
+    {
+      "operation": "pad (constant)",
+      "input": "1 x 448x448",
+      "output": "448x672",
+      "torchvision": {
+        "median_ms": 0.05014850012230454,
+        "p10_ms": 0.04246499884175137,
+        "p90_ms": 0.06540899994433858,
+        "iterations": 300,
+        "peak_extra_mb": 0.861328125
+      },
+      "cvcuda": {
+        "median_ms": 0.10430749989609467,
+        "p10_ms": 0.07040700074867345,
+        "p90_ms": 0.16179699923668522,
+        "iterations": 300,
+        "peak_extra_mb": 0.0
+      }
+    },
+    {
+      "operation": "center crop",
+      "input": "8 x 448x448",
+      "output": "336x336",
+      "torchvision": {
+        "median_ms": 0.006776500413252506,
+        "p10_ms": 0.00632699993730057,
+        "p90_ms": 0.026129000616492704,
+        "iterations": 300,
+        "peak_extra_mb": 0.0
+      },
+      "cvcuda": {
+        "median_ms": 0.04591050037561217,
+        "p10_ms": 0.03633199958130717,
+        "p90_ms": 0.0980969998636283,
+        "iterations": 300,
+        "peak_extra_mb": 0.0
+      }
+    },
+    {
+      "operation": "pad (constant)",
+      "input": "8 x 448x448",
+      "output": "448x672",
+      "torchvision": {
+        "median_ms": 0.12927650004712632,
+        "p10_ms": 0.12038600107189268,
+        "p90_ms": 0.1487079989601625,
+        "iterations": 300,
+        "peak_extra_mb": 7.03125
+      },
+      "cvcuda": {
+        "median_ms": 0.19983150014013518,
+        "p10_ms": 0.16267899991362356,
+        "p90_ms": 0.24656499954289757,
+        "iterations": 300,
+        "peak_extra_mb": 0.0
+      }
+    },
+    {
+      "operation": "center crop",
+      "input": "32 x 448x448",
+      "output": "336x336",
+      "torchvision": {
+        "median_ms": 0.011341999197611585,
+        "p10_ms": 0.005960000635241158,
+        "p90_ms": 0.013509999917005189,
+        "iterations": 300,
+        "peak_extra_mb": 0.0
+      },
+      "cvcuda": {
+        "median_ms": 0.13651849985762965,
+        "p10_ms": 0.09797799975785892,
+        "p90_ms": 0.1757360005285591,
+        "iterations": 300,
+        "peak_extra_mb": 0.0
+      }
+    },
+    {
+      "operation": "pad (constant)",
+      "input": "32 x 448x448",
+      "output": "448x672",
+      "torchvision": {
+        "median_ms": 0.38553099966520676,
+        "p10_ms": 0.34920200050692074,
+        "p90_ms": 0.430677999247564,
+        "iterations": 300,
+        "peak_extra_mb": 28.125
+      },
+      "cvcuda": {
+        "median_ms": 0.35177850077161565,
+        "p10_ms": 0.31637700158171356,
+        "p90_ms": 0.4410390010889387,
+        "iterations": 300,
+        "peak_extra_mb": 0.0
+      }
+    }
+  ]
+}

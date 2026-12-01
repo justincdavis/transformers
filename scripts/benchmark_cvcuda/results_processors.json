@@ -1,0 +1,2282 @@
+{
+  "environment": {
+    "gpu": "NVIDIA RTX PRO 2000 Blackwell Generation Laptop GPU",
+    "gpu_memory_gb": 8.0,
+    "driver": "597.01",
+    "cpu": "Intel(R) Core(TM) Ultra 7 265H",
+    "cpu_threads_torch": 16,
+    "os": "Linux 6.18.33.1-microsoft-standard-WSL2",
+    "python": "3.11.15",
+    "torch": "2.15.0+cu132",
+    "cuda": "13.2",
+    "torchvision": "0.29.2",
+    "cvcuda": "0.19.0",
+    "pillow": "13.0.0",
+    "transformers_commit": "7d59de5254"
+  },
+  "models": [
+    {
+      "model": "CLIP ViT-L/14-336 (LLaVA-1.5)",
+      "checkpoint": "openai/clip-vit-large-patch14-336",
+      "image_processor": "CLIPImageProcessor",
+      "timings": [
+        {
+          "sizes": "1080p",
+          "batch_size": 1,
+          "backend": "pil",
+          "input": "PIL",
+          "median_ms": 19.3644070004666,
+          "p10_ms": 18.011430998740252,
+          "p90_ms": 24.779905999821494,
+          "iterations": 48
+        },
+        {
+          "sizes": "1080p",
+          "batch_size": 1,
+          "backend": "torchvision-cpu",
+          "input": "PIL",
+          "median_ms": 29.70318400002725,
+          "p10_ms": 22.807508999903803,
+          "p90_ms": 33.56640600031824,
+          "iterations": 35
+        },
+        {
+          "sizes": "1080p",
+          "batch_size": 1,
+          "backend": "torchvision-cuda",
+          "input": "PIL",
+          "median_ms": 8.659531000375864,
+          "p10_ms": 6.33386099980271,
+          "p90_ms": 11.059127000407898,
+          "iterations": 115,
+          "peak_extra_mb": 32.228515625
+        },
+        {
+          "sizes": "1080p",
+          "batch_size": 1,
+          "backend": "torchvision-cuda",
+          "input": "CUDA tensors",
+          "median_ms": 0.5827249997309991,
+          "p10_ms": 0.5617009992420208,
+          "p90_ms": 0.6933069998922292,
+          "iterations": 300,
+          "peak_extra_mb": 26.2958984375
+        },
+        {
+          "sizes": "1080p",
+          "batch_size": 1,
+          "backend": "cvcuda",
+          "input": "PIL",
+          "median_ms": 8.428373499555164,
+          "p10_ms": 6.752197999958298,
+          "p90_ms": 11.394990000553662,
+          "iterations": 116,
+          "peak_extra_mb": 15.5390625
+        },
+        {
+          "sizes": "1080p",
+          "batch_size": 1,
+          "backend": "cvcuda",
+          "input": "CUDA tensors",
+          "median_ms": 0.3318765002404689,
+          "p10_ms": 0.3036499983863905,
+          "p90_ms": 0.40442000135954004,
+          "iterations": 300,
+          "peak_extra_mb": 2.763671875
+        },
+        {
+          "sizes": "1080p",
+          "batch_size": 8,
+          "backend": "pil",
+          "input": "PIL",
+          "median_ms": 152.6132190010685,
+          "p10_ms": 144.55114900010813,
+          "p90_ms": 160.15304000029573,
+          "iterations": 7
+        },
+        {
+          "sizes": "1080p",
+          "batch_size": 8,
+          "backend": "torchvision-cpu",
+          "input": "PIL",
+          "median_ms": 232.59811000025366,
+          "p10_ms": 205.41094799955317,
+          "p90_ms": 270.3425550007523,
+          "iterations": 5
+        },
+        {
+          "sizes": "1080p",
+          "batch_size": 8,
+          "backend": "torchvision-cuda",
+          "input": "PIL",
+          "median_ms": 62.50468899997941,
+          "p10_ms": 55.308585999227944,
+          "p90_ms": 68.25172899880272,
+          "iterations": 16,
+          "peak_extra_mb": 303.82568359375
+        },
+        {
+          "sizes": "1080p",
+          "batch_size": 8,
+          "backend": "torchvision-cuda",
+          "input": "CUDA tensors",
+          "median_ms": 4.613161001543631,
+          "p10_ms": 4.3775739995908225,
+          "p90_ms": 5.57407100131968,
+          "iterations": 207,
+          "peak_extra_mb": 256.36474609375
+        },
+        {
+          "sizes": "1080p",
+          "batch_size": 8,
+          "backend": "cvcuda",
+          "input": "PIL",
+          "median_ms": 59.22442999872146,
+          "p10_ms": 51.483972998539684,
+          "p90_ms": 65.31292900035623,
+          "iterations": 17,
+          "peak_extra_mb": 118.943359375
+        },
+        {
+          "sizes": "1080p",
+          "batch_size": 8,
+          "backend": "cvcuda",
+          "input": "CUDA tensors",
+          "median_ms": 1.410279000083392,
+          "p10_ms": 1.2490369990700856,
+          "p90_ms": 1.513274999524583,
+          "iterations": 300,
+          "peak_extra_mb": 69.5634765625
+        },
+        {
+          "sizes": "mixed",
+          "batch_size": 1,
+          "backend": "pil",
+          "input": "PIL",
+          "median_ms": 3.661590000774595,
+          "p10_ms": 3.596294998715166,
+          "p90_ms": 5.464896001285524,
+          "iterations": 243
+        },
+        {
+          "sizes": "mixed",
+          "batch_size": 1,
+          "backend": "torchvision-cpu",
+          "input": "PIL",
+          "median_ms": 22.45757099990442,
+          "p10_ms": 17.32772800096427,
+          "p90_ms": 28.081423999537947,
+          "iterations": 44
+        },
+        {
+          "sizes": "mixed",
+          "batch_size": 1,
+          "backend": "torchvision-cuda",
+          "input": "PIL",
+          "median_ms": 4.765927500557154,
+          "p10_ms": 2.4361719988519326,
+          "p90_ms": 7.350534999204683,
+          "iterations": 202,
+          "peak_extra_mb": 6.1171875
+        },
+        {
+          "sizes": "mixed",
+          "batch_size": 1,
+          "backend": "torchvision-cuda",
+          "input": "CUDA tensors",
+          "median_ms": 0.2455434996591066,
+          "p10_ms": 0.2269710003020009,
+          "p90_ms": 0.38639800004602876,
+          "iterations": 300,
+          "peak_extra_mb": 5.23828125
+        },
+        {
+          "sizes": "mixed",
+          "batch_size": 1,
+          "backend": "cvcuda",
+          "input": "PIL",
+          "median_ms": 4.344949000369525,
+          "p10_ms": 2.1236439988570055,
+          "p90_ms": 7.105584998498671,
+          "iterations": 221,
+          "peak_extra_mb": 2.9248046875
+        },
+        {
+          "sizes": "mixed",
+          "batch_size": 1,
+          "backend": "cvcuda",
+          "input": "CUDA tensors",
+          "median_ms": 0.34044300082314294,
+          "p10_ms": 0.3085900007135933,
+          "p90_ms": 0.3869009997288231,
+          "iterations": 300,
+          "peak_extra_mb": 2.4765625
+        },
+        {
+          "sizes": "mixed",
+          "batch_size": 8,
+          "backend": "pil",
+          "input": "PIL",
+          "median_ms": 285.88820200093323,
+          "p10_ms": 271.40010699986306,
+          "p90_ms": 292.8320499995607,
+          "iterations": 5
+        },
+        {
+          "sizes": "mixed",
+          "batch_size": 8,
+          "backend": "torchvision-cpu",
+          "input": "PIL",
+          "median_ms": 344.95127400077763,
+          "p10_ms": 324.4918170003075,
+          "p90_ms": 346.667421001257,
+          "iterations": 5
+        },
+        {
+          "sizes": "mixed",
+          "batch_size": 8,
+          "backend": "torchvision-cuda",
+          "input": "PIL",
+          "median_ms": 144.00111000031757,
+          "p10_ms": 137.972730999536,
+          "p90_ms": 150.3848560005281,
+          "iterations": 10,
+          "peak_extra_mb": 223.96630859375
+        },
+        {
+          "sizes": "mixed",
+          "batch_size": 8,
+          "backend": "torchvision-cuda",
+          "input": "CUDA tensors",
+          "median_ms": 7.652575000975048,
+          "p10_ms": 7.3755829998845,
+          "p90_ms": 9.085518999199849,
+          "iterations": 125,
+          "peak_extra_mb": 143.158203125
+        },
+        {
+          "sizes": "mixed",
+          "batch_size": 8,
+          "backend": "cvcuda",
+          "input": "PIL",
+          "median_ms": 142.12729799965018,
+          "p10_ms": 134.2081570001028,
+          "p90_ms": 150.26731000034488,
+          "iterations": 10,
+          "peak_extra_mb": 177.216796875
+        },
+        {
+          "sizes": "mixed",
+          "batch_size": 8,
+          "backend": "cvcuda",
+          "input": "CUDA tensors",
+          "median_ms": 1.8262809999214369,
+          "p10_ms": 1.7215679999935674,
+          "p90_ms": 2.960879000966088,
+          "iterations": 300,
+          "peak_extra_mb": 13.78125
+        }
+      ],
+      "operations": {
+        "cvcuda.tvresize_into": 8,
+        "cvcuda.convertto_into": 5,
+        "cvcuda.normalize_into": 5
+      },
+      "difference_to_torchvision_cuda": {
+        "key": "pixel_values",
+        "max": 0.015008091926574707,
+        "mean": 8.90660260211007e-07
+      },
+      "difference_to_pil": {
+        "key": "pixel_values",
+        "max": 0.015008091926574707,
+        "mean": 0.0018056697444990277
+      },
+      "torchvision_cuda_difference_to_pil": {
+        "key": "pixel_values",
+        "max": 0.015007972717285156,
+        "mean": 0.00180570047814399
+      }
+    },
+    {
+      "model": "SigLIP so400m-384",
+      "checkpoint": "google/siglip-so400m-patch14-384",
+      "image_processor": "SiglipImageProcessor",
+      "timings": [
+        {
+          "sizes": "1080p",
+          "batch_size": 1,
+          "backend": "pil",
+          "input": "PIL",
+          "median_ms": 16.48862799993367,
+          "p10_ms": 15.809361999345128,
+          "p90_ms": 17.222960999788484,
+          "iterations": 60
+        },
+        {
+          "sizes": "1080p",
+          "batch_size": 1,
+          "backend": "torchvision-cpu",
+          "input": "PIL",
+          "median_ms": 28.60824499930459,
+          "p10_ms": 24.414524001258542,
+          "p90_ms": 34.82152400101768,
+          "iterations": 34
+        },
+        {
+          "sizes": "1080p",
+          "batch_size": 1,
+          "backend": "torchvision-cuda",
+          "input": "PIL",
+          "median_ms": 14.266346500335203,
+          "p10_ms": 10.929377998763812,
+          "p90_ms": 19.481111999994027,
+          "iterations": 68,
+          "peak_extra_mb": 31.6201171875
+        },
+        {
+          "sizes": "1080p",
+          "batch_size": 1,
+          "backend": "torchvision-cuda",
+          "input": "CUDA tensors",
+          "median_ms": 0.5462459994305391,
+          "p10_ms": 0.5156770002940902,
+          "p90_ms": 2.23028500113287,
+          "iterations": 300,
+          "peak_extra_mb": 25.6875
+        },
+        {
+          "sizes": "1080p",
+          "batch_size": 1,
+          "backend": "cvcuda",
+          "input": "PIL",
+          "median_ms": 7.9074510003920295,
+          "p10_ms": 6.17508700088365,
+          "p90_ms": 10.181388999626506,
+          "iterations": 124,
+          "peak_extra_mb": 8.0419921875
+        },
+        {
+          "sizes": "1080p",
+          "batch_size": 1,
+          "backend": "cvcuda",
+          "input": "CUDA tensors",
+          "median_ms": 0.24786199901427608,
+          "p10_ms": 0.23003900059848092,
+          "p90_ms": 0.2952840004581958,
+          "iterations": 300,
+          "peak_extra_mb": 2.109375
+        },
+        {
+          "sizes": "1080p",
+          "batch_size": 8,
+          "backend": "pil",
+          "input": "PIL",
+          "median_ms": 148.4978799999226,
+          "p10_ms": 137.5780250000389,
+          "p90_ms": 149.7283660009998,
+          "iterations": 7
+        },
+        {
+          "sizes": "1080p",
+          "batch_size": 8,
+          "backend": "torchvision-cpu",
+          "input": "PIL",
+          "median_ms": 218.4648799993738,
+          "p10_ms": 202.70869699925242,
+          "p90_ms": 218.90893499949016,
+          "iterations": 5
+        },
+        {
+          "sizes": "1080p",
+          "batch_size": 8,
+          "backend": "torchvision-cuda",
+          "input": "PIL",
+          "median_ms": 71.29261999943992,
+          "p10_ms": 62.530533999961335,
+          "p90_ms": 113.60160900039773,
+          "iterations": 13,
+          "peak_extra_mb": 299.5283203125
+        },
+        {
+          "sizes": "1080p",
+          "batch_size": 8,
+          "backend": "torchvision-cuda",
+          "input": "CUDA tensors",
+          "median_ms": 4.146240500631393,
+          "p10_ms": 4.003889998784871,
+          "p90_ms": 5.1049779995082645,
+          "iterations": 228,
+          "peak_extra_mb": 252.0
+        },
+        {
+          "sizes": "1080p",
+          "batch_size": 8,
+          "backend": "cvcuda",
+          "input": "PIL",
+          "median_ms": 59.815396999510995,
+          "p10_ms": 54.99734599834483,
+          "p90_ms": 74.47676899937505,
+          "iterations": 16,
+          "peak_extra_mb": 115.7392578125
+        },
+        {
+          "sizes": "1080p",
+          "batch_size": 8,
+          "backend": "cvcuda",
+          "input": "CUDA tensors",
+          "median_ms": 1.0202780003965017,
+          "p10_ms": 0.9811870004341472,
+          "p90_ms": 1.137545999881695,
+          "iterations": 300,
+          "peak_extra_mb": 50.8359375
+        },
+        {
+          "sizes": "mixed",
+          "batch_size": 1,
+          "backend": "pil",
+          "input": "PIL",
+          "median_ms": 3.98116399992432,
+          "p10_ms": 3.833662000033655,
+          "p90_ms": 5.851400001120055,
+          "iterations": 223
+        },
+        {
+          "sizes": "mixed",
+          "batch_size": 1,
+          "backend": "torchvision-cpu",
+          "input": "PIL",
+          "median_ms": 18.266315000801114,
+          "p10_ms": 14.81395100017835,
+          "p90_ms": 23.257953000211273,
+          "iterations": 53
+        },
+        {
+          "sizes": "mixed",
+          "batch_size": 1,
+          "backend": "torchvision-cuda",
+          "input": "PIL",
+          "median_ms": 4.772778000187827,
+          "p10_ms": 2.637977999256691,
+          "p90_ms": 8.2195060003869,
+          "iterations": 196,
+          "peak_extra_mb": 6.8115234375
+        },
+        {
+          "sizes": "mixed",
+          "batch_size": 1,
+          "backend": "torchvision-cuda",
+          "input": "CUDA tensors",
+          "median_ms": 0.23105199943529442,
+          "p10_ms": 0.2156730006390717,
+          "p90_ms": 0.29075000020384323,
+          "iterations": 300,
+          "peak_extra_mb": 5.9326171875
+        },
+        {
+          "sizes": "mixed",
+          "batch_size": 1,
+          "backend": "cvcuda",
+          "input": "PIL",
+          "median_ms": 5.7034790006582625,
+          "p10_ms": 2.781553999739117,
+          "p90_ms": 9.280234999096137,
+          "iterations": 169,
+          "peak_extra_mb": 2.98828125
+        },
+        {
+          "sizes": "mixed",
+          "batch_size": 1,
+          "backend": "cvcuda",
+          "input": "CUDA tensors",
+          "median_ms": 0.2558344995122752,
+          "p10_ms": 0.2294470014021499,
+          "p90_ms": 0.4165170012129238,
+          "iterations": 300,
+          "peak_extra_mb": 2.109375
+        },
+        {
+          "sizes": "mixed",
+          "batch_size": 8,
+          "backend": "pil",
+          "input": "PIL",
+          "median_ms": 271.0386379985721,
+          "p10_ms": 262.87529799992626,
+          "p90_ms": 285.0088819996017,
+          "iterations": 5
+        },
+        {
+          "sizes": "mixed",
+          "batch_size": 8,
+          "backend": "torchvision-cpu",
+          "input": "PIL",
+          "median_ms": 336.58789899891417,
+          "p10_ms": 334.3804710002587,
+          "p90_ms": 343.2754669993301,
+          "iterations": 5
+        },
+        {
+          "sizes": "mixed",
+          "batch_size": 8,
+          "backend": "torchvision-cuda",
+          "input": "PIL",
+          "median_ms": 217.53405750041566,
+          "p10_ms": 210.76932300093176,
+          "p90_ms": 221.94827200110012,
+          "iterations": 10,
+          "peak_extra_mb": 224.39453125
+        },
+        {
+          "sizes": "mixed",
+          "batch_size": 8,
+          "backend": "torchvision-cuda",
+          "input": "CUDA tensors",
+          "median_ms": 7.710247000431991,
+          "p10_ms": 7.358652001130395,
+          "p90_ms": 9.480975000769831,
+          "iterations": 121,
+          "peak_extra_mb": 142.953125
+        },
+        {
+          "sizes": "mixed",
+          "batch_size": 8,
+          "backend": "cvcuda",
+          "input": "PIL",
+          "median_ms": 148.45250500093243,
+          "p10_ms": 131.73707500027376,
+          "p90_ms": 156.87507900111086,
+          "iterations": 10,
+          "peak_extra_mb": 81.716796875
+        },
+        {
+          "sizes": "mixed",
+          "batch_size": 8,
+          "backend": "cvcuda",
+          "input": "CUDA tensors",
+          "median_ms": 1.913109499582788,
+          "p10_ms": 1.8483530002413318,
+          "p90_ms": 2.4384559983445797,
+          "iterations": 300,
+          "peak_extra_mb": 0.421875
+        }
+      ],
+      "operations": {
+        "cvcuda.tvresize_into": 8,
+        "cvcuda.convertto_into": 1
+      },
+      "difference_to_torchvision_cuda": {
+        "key": "pixel_values",
+        "max": 0.007843226194381714,
+        "mean": 2.7179478934158396e-07
+      },
+      "difference_to_pil": {
+        "key": "pixel_values",
+        "max": 0.007843255996704102,
+        "mean": 0.0010030388366430998
+      },
+      "torchvision_cuda_difference_to_pil": {
+        "key": "pixel_values",
+        "max": 0.007843196392059326,
+        "mean": 0.0010030127596110106
+      }
+    },
+    {
+      "model": "LLaVA-NeXT",
+      "checkpoint": "llava-hf/llava-v1.6-mistral-7b-hf",
+      "image_processor": "LlavaNextImageProcessor",
+      "timings": [
+        {
+          "sizes": "1080p",
+          "batch_size": 1,
+          "backend": "pil",
+          "input": "PIL",
+          "median_ms": 52.388807000170345,
+          "p10_ms": 41.630037001596065,
+          "p90_ms": 65.12276000103157,
+          "iterations": 19
+        },
+        {
+          "sizes": "1080p",
+          "batch_size": 1,
+          "backend": "torchvision-cpu",
+          "input": "PIL",
+          "median_ms": 175.24062949905783,
+          "p10_ms": 154.14650999991864,
+          "p90_ms": 178.24670000118203,
+          "iterations": 6
+        },
+        {
+          "sizes": "1080p",
+          "batch_size": 1,
+          "backend": "torchvision-cuda",
+          "input": "PIL",
+          "median_ms": 14.700874000482145,
+          "p10_ms": 8.767706000071485,
+          "p90_ms": 20.263812000848702,
+          "iterations": 67,
+          "peak_extra_mb": 35.0029296875
+        },
+        {
+          "sizes": "1080p",
+          "batch_size": 1,
+          "backend": "torchvision-cuda",
+          "input": "CUDA tensors",
+          "median_ms": 1.2317844993958715,
+          "p10_ms": 1.140505999501329,
+          "p90_ms": 1.425271000698558,
+          "iterations": 300,
+          "peak_extra_mb": 29.0703125
+        },
+        {
+          "sizes": "1080p",
+          "batch_size": 1,
+          "backend": "cvcuda",
+          "input": "PIL",
+          "median_ms": 10.746160499365942,
+          "p10_ms": 8.34692799980985,
+          "p90_ms": 14.549859000908327,
+          "iterations": 90,
+          "peak_extra_mb": 27.97802734375
+        },
+        {
+          "sizes": "1080p",
+          "batch_size": 1,
+          "backend": "cvcuda",
+          "input": "CUDA tensors",
+          "median_ms": 0.5932849999226164,
+          "p10_ms": 0.520262999998522,
+          "p90_ms": 1.3826699996570824,
+          "iterations": 300,
+          "peak_extra_mb": 21.615234375
+        },
+        {
+          "sizes": "1080p",
+          "batch_size": 8,
+          "backend": "pil",
+          "input": "PIL",
+          "median_ms": 401.31599200140045,
+          "p10_ms": 395.4273710005509,
+          "p90_ms": 402.2474239991425,
+          "iterations": 5
+        },
+        {
+          "sizes": "1080p",
+          "batch_size": 8,
+          "backend": "torchvision-cpu",
+          "input": "PIL",
+          "median_ms": 1078.8471859996207,
+          "p10_ms": 947.4668180009758,
+          "p90_ms": 1105.0056490003044,
+          "iterations": 5
+        },
+        {
+          "sizes": "1080p",
+          "batch_size": 8,
+          "backend": "torchvision-cuda",
+          "input": "PIL",
+          "median_ms": 77.0228989995303,
+          "p10_ms": 66.637816000366,
+          "p90_ms": 81.32259199919645,
+          "iterations": 14,
+          "peak_extra_mb": 168.7880859375
+        },
+        {
+          "sizes": "1080p",
+          "batch_size": 8,
+          "backend": "torchvision-cuda",
+          "input": "CUDA tensors",
+          "median_ms": 9.386075000293204,
+          "p10_ms": 9.186911000142572,
+          "p90_ms": 10.89999600117153,
+          "iterations": 103,
+          "peak_extra_mb": 123.1875
+        },
+        {
+          "sizes": "1080p",
+          "batch_size": 8,
+          "backend": "cvcuda",
+          "input": "PIL",
+          "median_ms": 70.51537899951654,
+          "p10_ms": 67.17503899926669,
+          "p90_ms": 79.98034800039022,
+          "iterations": 14,
+          "peak_extra_mb": 160.1259765625
+        },
+        {
+          "sizes": "1080p",
+          "batch_size": 8,
+          "backend": "cvcuda",
+          "input": "CUDA tensors",
+          "median_ms": 4.934694498842873,
+          "p10_ms": 3.7584969995805295,
+          "p90_ms": 9.592843000064022,
+          "iterations": 156,
+          "peak_extra_mb": 124.4375
+        },
+        {
+          "sizes": "mixed",
+          "batch_size": 1,
+          "backend": "pil",
+          "input": "PIL",
+          "median_ms": 20.606127999599266,
+          "p10_ms": 18.77906399931817,
+          "p90_ms": 29.641302999152686,
+          "iterations": 44
+        },
+        {
+          "sizes": "mixed",
+          "batch_size": 1,
+          "backend": "torchvision-cpu",
+          "input": "PIL",
+          "median_ms": 120.12143650008511,
+          "p10_ms": 107.87207700013823,
+          "p90_ms": 165.98488299860037,
+          "iterations": 8
+        },
+        {
+          "sizes": "mixed",
+          "batch_size": 1,
+          "backend": "torchvision-cuda",
+          "input": "PIL",
+          "median_ms": 6.9219790002534864,
+          "p10_ms": 3.5063969990005717,
+          "p90_ms": 11.443104000136373,
+          "iterations": 135,
+          "peak_extra_mb": 29.94921875
+        },
+        {
+          "sizes": "mixed",
+          "batch_size": 1,
+          "backend": "torchvision-cuda",
+          "input": "CUDA tensors",
+          "median_ms": 0.6377924992193584,
+          "p10_ms": 0.5254239986243192,
+          "p90_ms": 1.1500139989948366,
+          "iterations": 300,
+          "peak_extra_mb": 29.0703125
+        },
+        {
+          "sizes": "mixed",
+          "batch_size": 1,
+          "backend": "cvcuda",
+          "input": "PIL",
+          "median_ms": 5.548536000787863,
+          "p10_ms": 3.277390000221203,
+          "p90_ms": 9.156783000435098,
+          "iterations": 171,
+          "peak_extra_mb": 22.84326171875
+        },
+        {
+          "sizes": "mixed",
+          "batch_size": 1,
+          "backend": "cvcuda",
+          "input": "CUDA tensors",
+          "median_ms": 0.7287670005098335,
+          "p10_ms": 0.6275980013015214,
+          "p90_ms": 1.3721479990635999,
+          "iterations": 300,
+          "peak_extra_mb": 21.96435546875
+        },
+        {
+          "sizes": "mixed",
+          "batch_size": 8,
+          "backend": "pil",
+          "input": "PIL",
+          "median_ms": 555.5392480000592,
+          "p10_ms": 546.8235630014533,
+          "p90_ms": 556.2914999991335,
+          "iterations": 5
+        },
+        {
+          "sizes": "mixed",
+          "batch_size": 8,
+          "backend": "torchvision-cpu",
+          "input": "PIL",
+          "median_ms": 1288.3201780005038,
+          "p10_ms": 1107.525933000943,
+          "p90_ms": 1386.4868850014318,
+          "iterations": 5
+        },
+        {
+          "sizes": "mixed",
+          "batch_size": 8,
+          "backend": "torchvision-cuda",
+          "input": "PIL",
+          "median_ms": 134.15447700026562,
+          "p10_ms": 123.32268899990595,
+          "p90_ms": 145.02336499936064,
+          "iterations": 10,
+          "peak_extra_mb": 254.13330078125
+        },
+        {
+          "sizes": "mixed",
+          "batch_size": 8,
+          "backend": "torchvision-cuda",
+          "input": "CUDA tensors",
+          "median_ms": 16.86189700012619,
+          "p10_ms": 15.45830999930331,
+          "p90_ms": 18.92079999925045,
+          "iterations": 59,
+          "peak_extra_mb": 173.125
+        },
+        {
+          "sizes": "mixed",
+          "batch_size": 8,
+          "backend": "cvcuda",
+          "input": "PIL",
+          "median_ms": 119.97321500075486,
+          "p10_ms": 106.74939599994104,
+          "p90_ms": 128.25053199958347,
+          "iterations": 10,
+          "peak_extra_mb": 259.9931640625
+        },
+        {
+          "sizes": "mixed",
+          "batch_size": 8,
+          "backend": "cvcuda",
+          "input": "CUDA tensors",
+          "median_ms": 6.340797999655479,
+          "p10_ms": 4.7193899990816135,
+          "p90_ms": 9.139583999058232,
+          "iterations": 151,
+          "peak_extra_mb": 85.1376953125
+        }
+      ],
+      "operations": {
+        "cvcuda.tvresize_into": 16,
+        "torchvision.pad": 8,
+        "cvcuda.convertto_into": 8,
+        "cvcuda.normalize_into": 8
+      },
+      "difference_to_torchvision_cuda": {
+        "key": "pixel_values",
+        "max": 0.015008211135864258,
+        "mean": 9.283928079639736e-07
+      },
+      "difference_to_pil": {
+        "key": "pixel_values",
+        "max": 0.03001582622528076,
+        "mean": 0.0015996716683730483
+      },
+      "torchvision_cuda_difference_to_pil": {
+        "key": "pixel_values",
+        "max": 0.03001558780670166,
+        "mean": 0.0015996588626876473
+      }
+    },
+    {
+      "model": "LLaVA-OneVision",
+      "checkpoint": "llava-hf/llava-onevision-qwen2-0.5b-ov-hf",
+      "image_processor": "LlavaOnevisionImageProcessor",
+      "timings": [
+        {
+          "sizes": "1080p",
+          "batch_size": 1,
+          "backend": "pil",
+          "input": "PIL",
+          "median_ms": 79.20069300053001,
+          "p10_ms": 71.97555499988084,
+          "p90_ms": 85.2872949999437,
+          "iterations": 13
+        },
+        {
+          "sizes": "1080p",
+          "batch_size": 1,
+          "backend": "torchvision-cpu",
+          "input": "PIL",
+          "median_ms": 331.05234899994684,
+          "p10_ms": 302.74290699890116,
+          "p90_ms": 343.9792729986948,
+          "iterations": 5
+        },
+        {
+          "sizes": "1080p",
+          "batch_size": 1,
+          "backend": "torchvision-cuda",
+          "input": "PIL",
+          "median_ms": 10.061457000119844,
+          "p10_ms": 8.478542999000638,
+          "p90_ms": 12.577454999700421,
+          "iterations": 97,
+          "peak_extra_mb": 132.091796875
+        },
+        {
+          "sizes": "1080p",
+          "batch_size": 1,
+          "backend": "torchvision-cuda",
+          "input": "CUDA tensors",
+          "median_ms": 1.7345355008728802,
+          "p10_ms": 1.4894490013830364,
+          "p90_ms": 1.9938519999413984,
+          "iterations": 300,
+          "peak_extra_mb": 125.5
+        },
+        {
+          "sizes": "1080p",
+          "batch_size": 1,
+          "backend": "cvcuda",
+          "input": "PIL",
+          "median_ms": 10.720639000282972,
+          "p10_ms": 8.652328000607667,
+          "p90_ms": 13.093606999973417,
+          "iterations": 93,
+          "peak_extra_mb": 91.3173828125
+        },
+        {
+          "sizes": "1080p",
+          "batch_size": 1,
+          "backend": "cvcuda",
+          "input": "CUDA tensors",
+          "median_ms": 1.257419499779644,
+          "p10_ms": 1.079280000340077,
+          "p90_ms": 1.6429740007879445,
+          "iterations": 300,
+          "peak_extra_mb": 55.578125
+        },
+        {
+          "sizes": "1080p",
+          "batch_size": 8,
+          "backend": "pil",
+          "input": "PIL",
+          "median_ms": 794.4786619991646,
+          "p10_ms": 728.7720490003267,
+          "p90_ms": 794.9783709991607,
+          "iterations": 5
+        },
+        {
+          "sizes": "1080p",
+          "batch_size": 8,
+          "backend": "torchvision-cpu",
+          "input": "PIL",
+          "median_ms": 3191.4665439999226,
+          "p10_ms": 2457.58302700051,
+          "p90_ms": 3283.957631998419,
+          "iterations": 5
+        },
+        {
+          "sizes": "1080p",
+          "batch_size": 8,
+          "backend": "torchvision-cuda",
+          "input": "PIL",
+          "median_ms": 80.7898489983927,
+          "p10_ms": 74.53403999898,
+          "p90_ms": 83.43269400029385,
+          "iterations": 13,
+          "peak_extra_mb": 557.9501953125
+        },
+        {
+          "sizes": "1080p",
+          "batch_size": 8,
+          "backend": "torchvision-cuda",
+          "input": "CUDA tensors",
+          "median_ms": 12.63207149986556,
+          "p10_ms": 12.32240500030457,
+          "p90_ms": 13.540091000322718,
+          "iterations": 78,
+          "peak_extra_mb": 509.5
+        },
+        {
+          "sizes": "1080p",
+          "batch_size": 8,
+          "backend": "cvcuda",
+          "input": "PIL",
+          "median_ms": 76.59407099890814,
+          "p10_ms": 72.10791100078495,
+          "p90_ms": 79.4546220004122,
+          "iterations": 14,
+          "peak_extra_mb": 504.2197265625
+        },
+        {
+          "sizes": "1080p",
+          "batch_size": 8,
+          "backend": "cvcuda",
+          "input": "CUDA tensors",
+          "median_ms": 8.17346749954595,
+          "p10_ms": 7.197864999398007,
+          "p90_ms": 10.855382000954705,
+          "iterations": 116,
+          "peak_extra_mb": 224.375
+        },
+        {
+          "sizes": "mixed",
+          "batch_size": 1,
+          "backend": "pil",
+          "input": "PIL",
+          "median_ms": 24.979537998660817,
+          "p10_ms": 23.421346999384696,
+          "p90_ms": 30.10598099899653,
+          "iterations": 37
+        },
+        {
+          "sizes": "mixed",
+          "batch_size": 1,
+          "backend": "torchvision-cpu",
+          "input": "PIL",
+          "median_ms": 130.04499100043176,
+          "p10_ms": 98.70608900018851,
+          "p90_ms": 158.83208400009607,
+          "iterations": 8
+        },
+        {
+          "sizes": "mixed",
+          "batch_size": 1,
+          "backend": "torchvision-cuda",
+          "input": "PIL",
+          "median_ms": 5.118652499731979,
+          "p10_ms": 3.1393210010719486,
+          "p90_ms": 8.146284000758897,
+          "iterations": 182,
+          "peak_extra_mb": 38.84765625
+        },
+        {
+          "sizes": "mixed",
+          "batch_size": 1,
+          "backend": "torchvision-cuda",
+          "input": "CUDA tensors",
+          "median_ms": 0.6545135001942981,
+          "p10_ms": 0.6313490011962131,
+          "p90_ms": 0.7635629990545567,
+          "iterations": 300,
+          "peak_extra_mb": 37.96875
+        },
+        {
+          "sizes": "mixed",
+          "batch_size": 1,
+          "backend": "cvcuda",
+          "input": "PIL",
+          "median_ms": 5.034059000536217,
+          "p10_ms": 3.0675720008730423,
+          "p90_ms": 8.761574999880395,
+          "iterations": 179,
+          "peak_extra_mb": 29.109375
+        },
+        {
+          "sizes": "mixed",
+          "batch_size": 1,
+          "backend": "cvcuda",
+          "input": "CUDA tensors",
+          "median_ms": 0.6471345004683826,
+          "p10_ms": 0.5249709993222496,
+          "p90_ms": 1.2224359998072032,
+          "iterations": 300,
+          "peak_extra_mb": 28.265625
+        },
+        {
+          "sizes": "mixed",
+          "batch_size": 8,
+          "backend": "pil",
+          "input": "PIL",
+          "median_ms": 1111.6413330000796,
+          "p10_ms": 1080.0832280001487,
+          "p90_ms": 1118.381442998725,
+          "iterations": 5
+        },
+        {
+          "sizes": "mixed",
+          "batch_size": 8,
+          "backend": "torchvision-cpu",
+          "input": "PIL",
+          "median_ms": 2631.662626999969,
+          "p10_ms": 2441.834735000157,
+          "p90_ms": 2728.6171530013235,
+          "iterations": 5
+        },
+        {
+          "sizes": "mixed",
+          "batch_size": 8,
+          "backend": "torchvision-cuda",
+          "input": "PIL",
+          "median_ms": 112.00875600025029,
+          "p10_ms": 104.7099019997404,
+          "p90_ms": 118.32781399971282,
+          "iterations": 10,
+          "peak_extra_mb": 1023.3427734375
+        },
+        {
+          "sizes": "mixed",
+          "batch_size": 8,
+          "backend": "torchvision-cuda",
+          "input": "CUDA tensors",
+          "median_ms": 28.37249299955147,
+          "p10_ms": 26.47379500012903,
+          "p90_ms": 31.24997600025381,
+          "iterations": 35,
+          "peak_extra_mb": 942.46875
+        },
+        {
+          "sizes": "mixed",
+          "batch_size": 8,
+          "backend": "cvcuda",
+          "input": "PIL",
+          "median_ms": 129.84987199888565,
+          "p10_ms": 115.29723600142461,
+          "p90_ms": 132.71172599888814,
+          "iterations": 10,
+          "peak_extra_mb": 899.00341796875
+        },
+        {
+          "sizes": "mixed",
+          "batch_size": 8,
+          "backend": "cvcuda",
+          "input": "CUDA tensors",
+          "median_ms": 13.365055001486326,
+          "p10_ms": 12.401866999425692,
+          "p90_ms": 14.41150699974969,
+          "iterations": 75,
+          "peak_extra_mb": 394.20361328125
+        }
+      ],
+      "operations": {
+        "cvcuda.tvresize_into": 13,
+        "torchvision.pad": 8,
+        "cvcuda.convertto_into": 8
+      },
+      "difference_to_torchvision_cuda": {
+        "key": "pixel_values",
+        "max": 0.007843255996704102,
+        "mean": 1.744861179986401e-07
+      },
+      "difference_to_pil": {
+        "key": "pixel_values",
+        "max": 0.015686392784118652,
+        "mean": 0.00038923448300920427
+      },
+      "torchvision_cuda_difference_to_pil": {
+        "key": "pixel_values",
+        "max": 0.0156862735748291,
+        "mean": 0.0003892236272804439
+      }
+    },
+    {
+      "model": "Qwen2-VL",
+      "checkpoint": "Qwen/Qwen2-VL-2B-Instruct",
+      "image_processor": "Qwen2VLImageProcessor",
+      "timings": [
+        {
+          "sizes": "1080p",
+          "batch_size": 1,
+          "backend": "pil",
+          "input": "PIL",
+          "median_ms": 81.73908099979599,
+          "p10_ms": 71.21165899843618,
+          "p90_ms": 86.97506499993324,
+          "iterations": 12
+        },
+        {
+          "sizes": "1080p",
+          "batch_size": 1,
+          "backend": "torchvision-cpu",
+          "input": "PIL",
+          "median_ms": 32.80299149992061,
+          "p10_ms": 27.73032500044792,
+          "p90_ms": 39.983835000384715,
+          "iterations": 30
+        },
+        {
+          "sizes": "1080p",
+          "batch_size": 1,
+          "backend": "torchvision-cuda",
+          "input": "PIL",
+          "median_ms": 9.682844000053592,
+          "p10_ms": 7.554994999736664,
+          "p90_ms": 12.292252999031916,
+          "iterations": 93,
+          "peak_extra_mb": 84.40185546875
+        },
+        {
+          "sizes": "1080p",
+          "batch_size": 1,
+          "backend": "torchvision-cuda",
+          "input": "CUDA tensors",
+          "median_ms": 1.7614095013414044,
+          "p10_ms": 1.706132001345395,
+          "p90_ms": 1.883672999611008,
+          "iterations": 300,
+          "peak_extra_mb": 78.46923828125
+        },
+        {
+          "sizes": "1080p",
+          "batch_size": 1,
+          "backend": "cvcuda",
+          "input": "PIL",
+          "median_ms": 7.888031499533099,
+          "p10_ms": 6.1015579995000735,
+          "p90_ms": 9.917045001202496,
+          "iterations": 124,
+          "peak_extra_mb": 54.32470703125
+        },
+        {
+          "sizes": "1080p",
+          "batch_size": 1,
+          "backend": "cvcuda",
+          "input": "CUDA tensors",
+          "median_ms": 0.8498359993609483,
+          "p10_ms": 0.7613240013597533,
+          "p90_ms": 1.2143309995735763,
+          "iterations": 300,
+          "peak_extra_mb": 30.1806640625
+        },
+        {
+          "sizes": "1080p",
+          "batch_size": 8,
+          "backend": "pil",
+          "input": "PIL",
+          "median_ms": 660.3912409991608,
+          "p10_ms": 649.6656979998079,
+          "p90_ms": 679.481240998939,
+          "iterations": 5
+        },
+        {
+          "sizes": "1080p",
+          "batch_size": 8,
+          "backend": "torchvision-cpu",
+          "input": "PIL",
+          "median_ms": 341.07983100147976,
+          "p10_ms": 313.51132999952824,
+          "p90_ms": 381.2210510004661,
+          "iterations": 5
+        },
+        {
+          "sizes": "1080p",
+          "batch_size": 8,
+          "backend": "torchvision-cuda",
+          "input": "PIL",
+          "median_ms": 78.87142400068115,
+          "p10_ms": 76.3070359989797,
+          "p90_ms": 91.49114299907524,
+          "iterations": 11,
+          "peak_extra_mb": 1110.6494140625
+        },
+        {
+          "sizes": "1080p",
+          "batch_size": 8,
+          "backend": "torchvision-cuda",
+          "input": "CUDA tensors",
+          "median_ms": 21.83849349967204,
+          "p10_ms": 20.12852099869633,
+          "p90_ms": 23.76746800109686,
+          "iterations": 46,
+          "peak_extra_mb": 1063.1884765625
+        },
+        {
+          "sizes": "1080p",
+          "batch_size": 8,
+          "backend": "cvcuda",
+          "input": "PIL",
+          "median_ms": 76.70595000126923,
+          "p10_ms": 74.42041099966445,
+          "p90_ms": 81.1514109991549,
+          "iterations": 13,
+          "peak_extra_mb": 820.17578125
+        },
+        {
+          "sizes": "1080p",
+          "batch_size": 8,
+          "backend": "cvcuda",
+          "input": "CUDA tensors",
+          "median_ms": 9.994477000873303,
+          "p10_ms": 9.690715000033379,
+          "p90_ms": 10.807030999785638,
+          "iterations": 99,
+          "peak_extra_mb": 337.19091796875
+        },
+        {
+          "sizes": "mixed",
+          "batch_size": 1,
+          "backend": "pil",
+          "input": "PIL",
+          "median_ms": 8.435995000581897,
+          "p10_ms": 7.9040100008569425,
+          "p90_ms": 10.692314999687369,
+          "iterations": 112
+        },
+        {
+          "sizes": "mixed",
+          "batch_size": 1,
+          "backend": "torchvision-cpu",
+          "input": "PIL",
+          "median_ms": 20.801046999622486,
+          "p10_ms": 14.586761000828119,
+          "p90_ms": 32.42890700130374,
+          "iterations": 45
+        },
+        {
+          "sizes": "mixed",
+          "batch_size": 1,
+          "backend": "torchvision-cuda",
+          "input": "PIL",
+          "median_ms": 4.725482998765074,
+          "p10_ms": 2.2736610007996205,
+          "p90_ms": 7.162407000578241,
+          "iterations": 215,
+          "peak_extra_mb": 12.28125
+        },
+        {
+          "sizes": "mixed",
+          "batch_size": 1,
+          "backend": "torchvision-cuda",
+          "input": "CUDA tensors",
+          "median_ms": 0.3608485003496753,
+          "p10_ms": 0.3322650009067729,
+          "p90_ms": 0.6268350007303525,
+          "iterations": 300,
+          "peak_extra_mb": 11.40234375
+        },
+        {
+          "sizes": "mixed",
+          "batch_size": 1,
+          "backend": "cvcuda",
+          "input": "PIL",
+          "median_ms": 4.200564999337075,
+          "p10_ms": 2.0835380000789883,
+          "p90_ms": 6.805259999964619,
+          "iterations": 223,
+          "peak_extra_mb": 7.8955078125
+        },
+        {
+          "sizes": "mixed",
+          "batch_size": 1,
+          "backend": "cvcuda",
+          "input": "CUDA tensors",
+          "median_ms": 0.39138549891504226,
+          "p10_ms": 0.35995899997942615,
+          "p90_ms": 0.4807269997399999,
+          "iterations": 300,
+          "peak_extra_mb": 7.0166015625
+        },
+        {
+          "sizes": "mixed",
+          "batch_size": 8,
+          "backend": "pil",
+          "input": "PIL",
+          "median_ms": 1203.1179610003164,
+          "p10_ms": 1115.3570910009876,
+          "p90_ms": 1248.4998620002443,
+          "iterations": 5
+        },
+        {
+          "sizes": "mixed",
+          "batch_size": 8,
+          "backend": "torchvision-cpu",
+          "input": "PIL",
+          "median_ms": 493.09996900046826,
+          "p10_ms": 470.40760300114925,
+          "p90_ms": 525.0889339986315,
+          "iterations": 5
+        },
+        {
+          "sizes": "mixed",
+          "batch_size": 8,
+          "backend": "torchvision-cuda",
+          "input": "PIL",
+          "median_ms": 141.32699000037974,
+          "p10_ms": 133.65685999997368,
+          "p90_ms": 148.6527359993488,
+          "iterations": 10,
+          "peak_extra_mb": 1452.94287109375
+        },
+        {
+          "sizes": "mixed",
+          "batch_size": 8,
+          "backend": "torchvision-cuda",
+          "input": "CUDA tensors",
+          "median_ms": 25.74254200044379,
+          "p10_ms": 24.346694999621832,
+          "p90_ms": 27.803905999462586,
+          "iterations": 39,
+          "peak_extra_mb": 1372.06396484375
+        },
+        {
+          "sizes": "mixed",
+          "batch_size": 8,
+          "backend": "cvcuda",
+          "input": "PIL",
+          "median_ms": 135.87085799917986,
+          "p10_ms": 121.47943399941141,
+          "p90_ms": 139.58039799945254,
+          "iterations": 10,
+          "peak_extra_mb": 1327.78515625
+        },
+        {
+          "sizes": "mixed",
+          "batch_size": 8,
+          "backend": "cvcuda",
+          "input": "CUDA tensors",
+          "median_ms": 13.912205999986327,
+          "p10_ms": 13.24855600068986,
+          "p90_ms": 15.533304000200587,
+          "iterations": 70,
+          "peak_extra_mb": 551.4482421875
+        }
+      ],
+      "operations": {
+        "cvcuda.tvresize_into": 7,
+        "cvcuda.convertto_into": 8,
+        "cvcuda.normalize_into": 8
+      },
+      "difference_to_torchvision_cuda": {
+        "key": "pixel_values",
+        "max": 0.015008211135864258,
+        "mean": 2.655962362041464e-06
+      },
+      "difference_to_pil": {
+        "key": "pixel_values",
+        "max": 0.04266023635864258,
+        "mean": 0.0016235263319686055
+      },
+      "torchvision_cuda_difference_to_pil": {
+        "key": "pixel_values",
+        "max": 0.04266047477722168,
+        "mean": 0.0016235169023275375
+      }
+    },
+    {
+      "model": "SmolVLM",
+      "checkpoint": "HuggingFaceTB/SmolVLM-Instruct",
+      "image_processor": "Idefics3ImageProcessor",
+      "timings": [
+        {
+          "sizes": "1080p",
+          "batch_size": 1,
+          "backend": "pil",
+          "input": "PIL",
+          "median_ms": 88.45560449935874,
+          "p10_ms": 84.94795100159536,
+          "p90_ms": 91.03446200060716,
+          "iterations": 12
+        },
+        {
+          "sizes": "1080p",
+          "batch_size": 1,
+          "backend": "torchvision-cpu",
+          "input": "PIL",
+          "median_ms": 480.6507180001063,
+          "p10_ms": 374.24555299912754,
+          "p90_ms": 500.4491969993978,
+          "iterations": 5
+        },
+        {
+          "sizes": "1080p",
+          "batch_size": 1,
+          "backend": "torchvision-cuda",
+          "input": "PIL",
+          "median_ms": 13.814151000588026,
+          "p10_ms": 10.61198100069305,
+          "p90_ms": 18.174145001466968,
+          "iterations": 66,
+          "peak_extra_mb": 80.46044921875
+        },
+        {
+          "sizes": "1080p",
+          "batch_size": 1,
+          "backend": "torchvision-cuda",
+          "input": "CUDA tensors",
+          "median_ms": 3.258028000345803,
+          "p10_ms": 3.018332999999984,
+          "p90_ms": 3.6518840006465325,
+          "iterations": 300,
+          "peak_extra_mb": 75.150390625
+        },
+        {
+          "sizes": "1080p",
+          "batch_size": 1,
+          "backend": "cvcuda",
+          "input": "PIL",
+          "median_ms": 11.532689999512513,
+          "p10_ms": 9.955711000657175,
+          "p90_ms": 13.948703999631107,
+          "iterations": 86,
+          "peak_extra_mb": 51.25
+        },
+        {
+          "sizes": "1080p",
+          "batch_size": 1,
+          "backend": "cvcuda",
+          "input": "CUDA tensors",
+          "median_ms": 1.548542500131589,
+          "p10_ms": 1.3122839991410729,
+          "p90_ms": 2.988954998727422,
+          "iterations": 300,
+          "peak_extra_mb": 44.5
+        },
+        {
+          "sizes": "1080p",
+          "batch_size": 8,
+          "backend": "pil",
+          "input": "PIL",
+          "median_ms": 991.1039540002093,
+          "p10_ms": 929.5255659999384,
+          "p90_ms": 1025.4818760004127,
+          "iterations": 5
+        },
+        {
+          "sizes": "1080p",
+          "batch_size": 8,
+          "backend": "torchvision-cpu",
+          "input": "PIL",
+          "median_ms": 3210.3565809993597,
+          "p10_ms": 3020.598143000825,
+          "p90_ms": 3237.8091709997534,
+          "iterations": 5
+        },
+        {
+          "sizes": "1080p",
+          "batch_size": 8,
+          "backend": "torchvision-cuda",
+          "input": "PIL",
+          "median_ms": 99.09207100099593,
+          "p10_ms": 88.8075580005534,
+          "p90_ms": 107.07298499983153,
+          "iterations": 11,
+          "peak_extra_mb": 636.28125
+        },
+        {
+          "sizes": "1080p",
+          "batch_size": 8,
+          "backend": "torchvision-cuda",
+          "input": "CUDA tensors",
+          "median_ms": 32.38037200026156,
+          "p10_ms": 30.65084900117654,
+          "p90_ms": 35.28045200073393,
+          "iterations": 31,
+          "peak_extra_mb": 588.28125
+        },
+        {
+          "sizes": "1080p",
+          "batch_size": 8,
+          "backend": "cvcuda",
+          "input": "PIL",
+          "median_ms": 74.82793050075998,
+          "p10_ms": 66.96513099996082,
+          "p90_ms": 79.5931840002595,
+          "iterations": 14,
+          "peak_extra_mb": 386.759765625
+        },
+        {
+          "sizes": "1080p",
+          "batch_size": 8,
+          "backend": "cvcuda",
+          "input": "CUDA tensors",
+          "median_ms": 11.64689699999144,
+          "p10_ms": 10.87271299911663,
+          "p90_ms": 13.497162000930985,
+          "iterations": 84,
+          "peak_extra_mb": 148.7109375
+        },
+        {
+          "sizes": "mixed",
+          "batch_size": 1,
+          "backend": "pil",
+          "input": "PIL",
+          "median_ms": 77.8990149992751,
+          "p10_ms": 71.22223299847974,
+          "p90_ms": 89.21491299952322,
+          "iterations": 13
+        },
+        {
+          "sizes": "mixed",
+          "batch_size": 1,
+          "backend": "torchvision-cpu",
+          "input": "PIL",
+          "median_ms": 360.81558899968513,
+          "p10_ms": 344.81593599957705,
+          "p90_ms": 382.336053000472,
+          "iterations": 5
+        },
+        {
+          "sizes": "mixed",
+          "batch_size": 1,
+          "backend": "torchvision-cuda",
+          "input": "PIL",
+          "median_ms": 6.191294000927883,
+          "p10_ms": 4.298576001019683,
+          "p90_ms": 9.38369200048328,
+          "iterations": 152,
+          "peak_extra_mb": 77.00390625
+        },
+        {
+          "sizes": "mixed",
+          "batch_size": 1,
+          "backend": "torchvision-cuda",
+          "input": "CUDA tensors",
+          "median_ms": 2.13149750015873,
+          "p10_ms": 1.998723000724567,
+          "p90_ms": 2.483874000972719,
+          "iterations": 300,
+          "peak_extra_mb": 76.125
+        },
+        {
+          "sizes": "mixed",
+          "batch_size": 1,
+          "backend": "cvcuda",
+          "input": "PIL",
+          "median_ms": 4.90798799910408,
+          "p10_ms": 3.3196919994225027,
+          "p90_ms": 7.923909000965068,
+          "iterations": 186,
+          "peak_extra_mb": 43.59375
+        },
+        {
+          "sizes": "mixed",
+          "batch_size": 1,
+          "backend": "cvcuda",
+          "input": "CUDA tensors",
+          "median_ms": 1.6281014995911391,
+          "p10_ms": 1.2544390010589268,
+          "p90_ms": 3.008412000781391,
+          "iterations": 300,
+          "peak_extra_mb": 43.171875
+        },
+        {
+          "sizes": "mixed",
+          "batch_size": 8,
+          "backend": "pil",
+          "input": "PIL",
+          "median_ms": 1164.193520999106,
+          "p10_ms": 1108.6009010014095,
+          "p90_ms": 1181.9366720010294,
+          "iterations": 5
+        },
+        {
+          "sizes": "mixed",
+          "batch_size": 8,
+          "backend": "torchvision-cpu",
+          "input": "PIL",
+          "median_ms": 4216.451435000636,
+          "p10_ms": 3687.178316000427,
+          "p90_ms": 4796.931146998759,
+          "iterations": 5
+        },
+        {
+          "sizes": "mixed",
+          "batch_size": 8,
+          "backend": "torchvision-cuda",
+          "input": "PIL",
+          "median_ms": 144.4292484993639,
+          "p10_ms": 138.5660479991202,
+          "p90_ms": 150.01802300139389,
+          "iterations": 10,
+          "peak_extra_mb": 698.78515625
+        },
+        {
+          "sizes": "mixed",
+          "batch_size": 8,
+          "backend": "torchvision-cuda",
+          "input": "CUDA tensors",
+          "median_ms": 28.441630998713663,
+          "p10_ms": 26.665864999813493,
+          "p90_ms": 31.421218000105,
+          "iterations": 35,
+          "peak_extra_mb": 618.3955078125
+        },
+        {
+          "sizes": "mixed",
+          "batch_size": 8,
+          "backend": "cvcuda",
+          "input": "PIL",
+          "median_ms": 132.94879699969897,
+          "p10_ms": 121.6316399986681,
+          "p90_ms": 142.62427899848262,
+          "iterations": 10,
+          "peak_extra_mb": 413.97216796875
+        },
+        {
+          "sizes": "mixed",
+          "batch_size": 8,
+          "backend": "cvcuda",
+          "input": "CUDA tensors",
+          "median_ms": 12.536501500107988,
+          "p10_ms": 10.280143998897984,
+          "p90_ms": 16.3728200004698,
+          "iterations": 78,
+          "peak_extra_mb": 47.75
+        }
+      ],
+      "operations": {
+        "cvcuda.pillowresize_into": 15,
+        "cvcuda.convertto_into": 1
+      },
+      "difference_to_torchvision_cuda": {
+        "key": "pixel_values",
+        "max": 0.054901957511901855,
+        "mean": 0.005400527734309435
+      },
+      "difference_to_pil": {
+        "key": "pixel_values",
+        "max": 0.015686333179473877,
+        "mean": 2.5167935291392496e-06
+      },
+      "torchvision_cuda_difference_to_pil": {
+        "key": "pixel_values",
+        "max": 0.054901957511901855,
+        "mean": 0.005399957299232483
+      }
+    },
+    {
+      "model": "InternVL3",
+      "checkpoint": "OpenGVLab/InternVL3-1B-hf",
+      "image_processor": "GotOcr2ImageProcessor",
+      "timings": [
+        {
+          "sizes": "1080p",
+          "batch_size": 1,
+          "backend": "pil",
+          "input": "PIL",
+          "median_ms": 18.478804999176646,
+          "p10_ms": 16.573115999563015,
+          "p90_ms": 24.3464409995795,
+          "iterations": 51
+        },
+        {
+          "sizes": "1080p",
+          "batch_size": 1,
+          "backend": "torchvision-cpu",
+          "input": "PIL",
+          "median_ms": 21.629736500472063,
+          "p10_ms": 17.871492000267608,
+          "p90_ms": 25.15750900056446,
+          "iterations": 46
+        },
+        {
+          "sizes": "1080p",
+          "batch_size": 1,
+          "backend": "torchvision-cuda",
+          "input": "PIL",
+          "median_ms": 13.920869001594838,
+          "p10_ms": 11.659625000902452,
+          "p90_ms": 16.61815399893385,
+          "iterations": 71,
+          "peak_extra_mb": 33.14794921875
+        },
+        {
+          "sizes": "1080p",
+          "batch_size": 1,
+          "backend": "torchvision-cuda",
+          "input": "CUDA tensors",
+          "median_ms": 0.6249514999581152,
+          "p10_ms": 0.5512739990081172,
+          "p90_ms": 2.431574001093395,
+          "iterations": 300,
+          "peak_extra_mb": 27.21533203125
+        },
+        {
+          "sizes": "1080p",
+          "batch_size": 1,
+          "backend": "cvcuda",
+          "input": "PIL",
+          "median_ms": 7.9900804994395,
+          "p10_ms": 5.6747300004644785,
+          "p90_ms": 10.94943600037368,
+          "iterations": 124,
+          "peak_extra_mb": 15.18017578125
+        },
+        {
+          "sizes": "1080p",
+          "batch_size": 1,
+          "backend": "cvcuda",
+          "input": "CUDA tensors",
+          "median_ms": 0.316534000376123,
+          "p10_ms": 0.2756630001385929,
+          "p90_ms": 0.6004019996908028,
+          "iterations": 300,
+          "peak_extra_mb": 2.87109375
+        },
+        {
+          "sizes": "1080p",
+          "batch_size": 8,
+          "backend": "pil",
+          "input": "PIL",
+          "median_ms": 164.86308149978868,
+          "p10_ms": 158.7482140002976,
+          "p90_ms": 176.04702100106806,
+          "iterations": 6
+        },
+        {
+          "sizes": "1080p",
+          "batch_size": 8,
+          "backend": "torchvision-cpu",
+          "input": "PIL",
+          "median_ms": 216.3464160003059,
+          "p10_ms": 191.5621200005262,
+          "p90_ms": 230.06560700014234,
+          "iterations": 5
+        },
+        {
+          "sizes": "1080p",
+          "batch_size": 8,
+          "backend": "torchvision-cuda",
+          "input": "PIL",
+          "median_ms": 60.316918999888,
+          "p10_ms": 49.658036999971955,
+          "p90_ms": 69.78710799921828,
+          "iterations": 17,
+          "peak_extra_mb": 303.8359375
+        },
+        {
+          "sizes": "1080p",
+          "batch_size": 8,
+          "backend": "torchvision-cuda",
+          "input": "CUDA tensors",
+          "median_ms": 4.418497999722604,
+          "p10_ms": 4.297015999327414,
+          "p90_ms": 5.269062001389102,
+          "iterations": 217,
+          "peak_extra_mb": 256.375
+        },
+        {
+          "sizes": "1080p",
+          "batch_size": 8,
+          "backend": "cvcuda",
+          "input": "PIL",
+          "median_ms": 52.860363999570836,
+          "p10_ms": 45.662200998776825,
+          "p90_ms": 58.481583999309805,
+          "iterations": 19,
+          "peak_extra_mb": 122.484375
+        },
+        {
+          "sizes": "1080p",
+          "batch_size": 8,
+          "backend": "cvcuda",
+          "input": "CUDA tensors",
+          "median_ms": 1.2974925002708915,
+          "p10_ms": 1.087390999600757,
+          "p90_ms": 1.4429259990720311,
+          "iterations": 300,
+          "peak_extra_mb": 75.0234375
+        },
+        {
+          "sizes": "mixed",
+          "batch_size": 1,
+          "backend": "pil",
+          "input": "PIL",
+          "median_ms": 5.522309998923447,
+          "p10_ms": 4.929709999487386,
+          "p90_ms": 7.96728100067412,
+          "iterations": 163
+        },
+        {
+          "sizes": "mixed",
+          "batch_size": 1,
+          "backend": "torchvision-cpu",
+          "input": "PIL",
+          "median_ms": 18.702243000007,
+          "p10_ms": 13.431150000542402,
+          "p90_ms": 26.252781999573926,
+          "iterations": 51
+        },
+        {
+          "sizes": "mixed",
+          "batch_size": 1,
+          "backend": "torchvision-cuda",
+          "input": "PIL",
+          "median_ms": 4.108443499717396,
+          "p10_ms": 2.0547620006254874,
+          "p90_ms": 6.54121700063115,
+          "iterations": 238,
+          "peak_extra_mb": 6.69140625
+        },
+        {
+          "sizes": "mixed",
+          "batch_size": 1,
+          "backend": "torchvision-cuda",
+          "input": "CUDA tensors",
+          "median_ms": 0.2937384988399572,
+          "p10_ms": 0.2545160004956415,
+          "p90_ms": 0.38929699985601474,
+          "iterations": 300,
+          "peak_extra_mb": 5.8125
+        },
+        {
+          "sizes": "mixed",
+          "batch_size": 1,
+          "backend": "cvcuda",
+          "input": "PIL",
+          "median_ms": 4.147569500673853,
+          "p10_ms": 2.4188989991671406,
+          "p90_ms": 7.058676001179265,
+          "iterations": 226,
+          "peak_extra_mb": 3.75
+        },
+        {
+          "sizes": "mixed",
+          "batch_size": 1,
+          "backend": "cvcuda",
+          "input": "CUDA tensors",
+          "median_ms": 0.3731100005097687,
+          "p10_ms": 0.3359519996593008,
+          "p90_ms": 0.5708059998141835,
+          "iterations": 300,
+          "peak_extra_mb": 2.87109375
+        },
+        {
+          "sizes": "mixed",
+          "batch_size": 8,
+          "backend": "pil",
+          "input": "PIL",
+          "median_ms": 323.0330269998376,
+          "p10_ms": 287.20340600011696,
+          "p90_ms": 332.4813159997575,
+          "iterations": 5
+        },
+        {
+          "sizes": "mixed",
+          "batch_size": 8,
+          "backend": "torchvision-cpu",
+          "input": "PIL",
+          "median_ms": 297.81841399926634,
+          "p10_ms": 286.76073899987387,
+          "p90_ms": 316.58410300042306,
+          "iterations": 5
+        },
+        {
+          "sizes": "mixed",
+          "batch_size": 8,
+          "backend": "torchvision-cuda",
+          "input": "PIL",
+          "median_ms": 204.99652849957783,
+          "p10_ms": 196.61299799918197,
+          "p90_ms": 212.0010030012054,
+          "iterations": 10,
+          "peak_extra_mb": 224.82763671875
+        },
+        {
+          "sizes": "mixed",
+          "batch_size": 8,
+          "backend": "torchvision-cuda",
+          "input": "CUDA tensors",
+          "median_ms": 7.255737000377849,
+          "p10_ms": 7.007979000263731,
+          "p90_ms": 8.644166999147274,
+          "iterations": 132,
+          "peak_extra_mb": 144.01953125
+        },
+        {
+          "sizes": "mixed",
+          "batch_size": 8,
+          "backend": "cvcuda",
+          "input": "PIL",
+          "median_ms": 122.95275099950231,
+          "p10_ms": 113.40757499965548,
+          "p90_ms": 138.74213300005067,
+          "iterations": 10,
+          "peak_extra_mb": 93.060546875
+        },
+        {
+          "sizes": "mixed",
+          "batch_size": 8,
+          "backend": "cvcuda",
+          "input": "CUDA tensors",
+          "median_ms": 2.060798000456998,
+          "p10_ms": 1.9444560002739308,
+          "p90_ms": 2.553989999796613,
+          "iterations": 300,
+          "peak_extra_mb": 1.1484375
+        }
+      ],
+      "operations": {
+        "cvcuda.tvresize_into": 8,
+        "cvcuda.convertto_into": 1,
+        "cvcuda.normalize_into": 1
+      },
+      "difference_to_torchvision_cuda": {
+        "key": "pixel_values",
+        "max": 0.017507195472717285,
+        "mean": 1.1010196203642408e-06
+      },
+      "difference_to_pil": {
+        "key": "pixel_values",
+        "max": 0.03485846519470215,
+        "mean": 0.0024737047497183084
+      },
+      "torchvision_cuda_difference_to_pil": {
+        "key": "pixel_values",
+        "max": 0.03485846519470215,
+        "mean": 0.0024736577179282904
+      }
+    },
+    {
+      "model": "Pixtral",
+      "checkpoint": "mistral-community/pixtral-12b",
+      "image_processor": "PixtralImageProcessor",
+      "timings": [
+        {
+          "sizes": "1080p",
+          "batch_size": 1,
+          "backend": "pil",
+          "input": "PIL",
+          "median_ms": 27.731734999179025,
+          "p10_ms": 26.658508999389596,
+          "p90_ms": 42.05990699847462,
+          "iterations": 31
+        },
+        {
+          "sizes": "1080p",
+          "batch_size": 1,
+          "backend": "torchvision-cpu",
+          "input": "PIL",
+          "median_ms": 52.42427350003709,
+          "p10_ms": 22.89253200069652,
+          "p90_ms": 80.94158799940487,
+          "iterations": 20
+        },
+        {
+          "sizes": "1080p",
+          "batch_size": 1,
+          "backend": "torchvision-cuda",
+          "input": "PIL",
+          "median_ms": 15.1238230009767,
+          "p10_ms": 11.809264999101288,
+          "p90_ms": 19.73505599926284,
+          "iterations": 65,
+          "peak_extra_mb": 37.22607421875
+        },
+        {
+          "sizes": "1080p",
+          "batch_size": 1,
+          "backend": "torchvision-cuda",
+          "input": "CUDA tensors",
+          "median_ms": 0.8142104998114519,
+          "p10_ms": 0.7411290007439675,
+          "p90_ms": 1.0844409989658743,
+          "iterations": 300,
+          "peak_extra_mb": 30.75
+        },
+        {
+          "sizes": "1080p",
+          "batch_size": 1,
+          "backend": "cvcuda",
+          "input": "PIL",
+          "median_ms": 7.899776999693131,
+          "p10_ms": 6.016817000272567,
+          "p90_ms": 11.992714998996234,
+          "iterations": 117,
+          "peak_extra_mb": 21.14404296875
+        },
+        {
+          "sizes": "1080p",
+          "batch_size": 1,
+          "backend": "cvcuda",
+          "input": "CUDA tensors",
+          "median_ms": 0.627723499746935,
+          "p10_ms": 0.3094530002272222,
+          "p90_ms": 1.0200230008194922,
+          "iterations": 300,
+          "peak_extra_mb": 13.5
+        },
+        {
+          "sizes": "1080p",
+          "batch_size": 8,
+          "backend": "pil",
+          "input": "PIL",
+          "median_ms": 267.1544870008802,
+          "p10_ms": 258.64156799980265,
+          "p90_ms": 271.17361099953996,
+          "iterations": 5
+        },
+        {
+          "sizes": "1080p",
+          "batch_size": 8,
+          "backend": "torchvision-cpu",
+          "input": "PIL",
+          "median_ms": 277.5159430002532,
+          "p10_ms": 257.99765500050853,
+          "p90_ms": 278.58435999951325,
+          "iterations": 5
+        },
+        {
+          "sizes": "1080p",
+          "batch_size": 8,
+          "backend": "torchvision-cuda",
+          "input": "PIL",
+          "median_ms": 62.02441700042982,
+          "p10_ms": 55.63306000112789,
+          "p90_ms": 67.2888659992168,
+          "iterations": 17,
+          "peak_extra_mb": 339.4609375
+        },
+        {
+          "sizes": "1080p",
+          "batch_size": 8,
+          "backend": "torchvision-cuda",
+          "input": "CUDA tensors",
+          "median_ms": 7.728327999757312,
+          "p10_ms": 7.409026000459562,
+          "p90_ms": 9.021386000313214,
+          "iterations": 124,
+          "peak_extra_mb": 292.0
+        },
+        {
+          "sizes": "1080p",
+          "batch_size": 8,
+          "backend": "cvcuda",
+          "input": "PIL",
+          "median_ms": 56.69892649984831,
+          "p10_ms": 52.64216500108887,
+          "p90_ms": 62.05267199948139,
+          "iterations": 18,
+          "peak_extra_mb": 176.4892578125
+        },
+        {
+          "sizes": "1080p",
+          "batch_size": 8,
+          "backend": "cvcuda",
+          "input": "CUDA tensors",
+          "median_ms": 2.8054685008100932,
+          "p10_ms": 2.7351750013622222,
+          "p90_ms": 3.099750998444506,
+          "iterations": 300,
+          "peak_extra_mb": 128.4609375
+        },
+        {
+          "sizes": "mixed",
+          "batch_size": 1,
+          "backend": "pil",
+          "input": "PIL",
+          "median_ms": 4.241245998855447,
+          "p10_ms": 3.9157539995358093,
+          "p90_ms": 5.5764690005162265,
+          "iterations": 217
+        },
+        {
+          "sizes": "mixed",
+          "batch_size": 1,
+          "backend": "torchvision-cpu",
+          "input": "PIL",
+          "median_ms": 20.521235001069726,
+          "p10_ms": 15.203034001388005,
+          "p90_ms": 26.84650999981386,
+          "iterations": 47
+        },
+        {
+          "sizes": "mixed",
+          "batch_size": 1,
+          "backend": "torchvision-cuda",
+          "input": "PIL",
+          "median_ms": 4.037340000650147,
+          "p10_ms": 2.26705699969898,
+          "p90_ms": 6.6590679998626,
+          "iterations": 235,
+          "peak_extra_mb": 11.42578125
+        },
+        {
+          "sizes": "mixed",
+          "batch_size": 1,
+          "backend": "torchvision-cuda",
+          "input": "CUDA tensors",
+          "median_ms": 0.20269249944249168,
+          "p10_ms": 0.18261999866808765,
+          "p90_ms": 0.2476820009178482,
+          "iterations": 300,
+          "peak_extra_mb": 10.546875
+        },
+        {
+          "sizes": "mixed",
+          "batch_size": 1,
+          "backend": "cvcuda",
+          "input": "PIL",
+          "median_ms": 4.253117999724054,
+          "p10_ms": 2.5252680006815353,
+          "p90_ms": 6.829580999692553,
+          "iterations": 218,
+          "peak_extra_mb": 7.03125
+        },
+        {
+          "sizes": "mixed",
+          "batch_size": 1,
+          "backend": "cvcuda",
+          "input": "CUDA tensors",
+          "median_ms": 0.3162124994560145,
+          "p10_ms": 0.27806499929283746,
+          "p90_ms": 0.40947300112748053,
+          "iterations": 300,
+          "peak_extra_mb": 7.03125
+        },
+        {
+          "sizes": "mixed",
+          "batch_size": 8,
+          "backend": "pil",
+          "input": "PIL",
+          "median_ms": 356.54364799847826,
+          "p10_ms": 350.24388399870077,
+          "p90_ms": 358.84696199900645,
+          "iterations": 5
+        },
+        {
+          "sizes": "mixed",
+          "batch_size": 8,
+          "backend": "torchvision-cpu",
+          "input": "PIL",
+          "median_ms": 395.9947919993283,
+          "p10_ms": 388.40426500064495,
+          "p90_ms": 405.952179000451,
+          "iterations": 5
+        },
+        {
+          "sizes": "mixed",
+          "batch_size": 8,
+          "backend": "torchvision-cuda",
+          "input": "PIL",
+          "median_ms": 95.85264900124457,
+          "p10_ms": 92.15151600074023,
+          "p90_ms": 97.76941299969621,
+          "iterations": 11,
+          "peak_extra_mb": 349.00146484375
+        },
+        {
+          "sizes": "mixed",
+          "batch_size": 8,
+          "backend": "torchvision-cuda",
+          "input": "CUDA tensors",
+          "median_ms": 8.446888499747729,
+          "p10_ms": 8.080851001068368,
+          "p90_ms": 10.057024001071113,
+          "iterations": 114,
+          "peak_extra_mb": 269.05517578125
+        },
+        {
+          "sizes": "mixed",
+          "batch_size": 8,
+          "backend": "cvcuda",
+          "input": "PIL",
+          "median_ms": 90.20625450011721,
+          "p10_ms": 85.15637799973774,
+          "p90_ms": 91.3900300001842,
+          "iterations": 12,
+          "peak_extra_mb": 334.9091796875
+        },
+        {
+          "sizes": "mixed",
+          "batch_size": 8,
+          "backend": "cvcuda",
+          "input": "CUDA tensors",
+          "median_ms": 3.086924499257293,
+          "p10_ms": 2.6921669996227138,
+          "p90_ms": 4.392269000163651,
+          "iterations": 300,
+          "peak_extra_mb": 118.62890625
+        }
+      ],
+      "operations": {
+        "cvcuda.tvresize_into": 6,
+        "cvcuda.convertto_into": 6,
+        "cvcuda.normalize_into": 6
+      },
+      "difference_to_torchvision_cuda": {
+        "key": "pixel_values",
+        "max": 0.015008211135864258,
+        "mean": 2.511274033167865e-07
+      },
+      "difference_to_pil": {
+        "key": "pixel_values",
+        "max": 0.03001570701599121,
+        "mean": 0.0009969646343961358
+      },
+      "torchvision_cuda_difference_to_pil": {
+        "key": "pixel_values",
+        "max": 0.03001546859741211,
+        "mean": 0.0009969574166461825
+      }
+    }
+  ]
+}
